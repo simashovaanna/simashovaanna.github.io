@@ -558,3 +558,4 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .soft-card.is-play .si-a { transform: translateX(5px) scale(1.06); }
 .soft-card.is-play .si-b { transform: translateX(-5px) scale(1.06); }
 .si-check { stroke: var(--c-accent); }
+.soft-card__icon { background: none; padding: 0; border-radius: 0; }
