@@ -507,3 +507,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .demo--flow2 .f2, .demo--ds2 .ds2, .demo--qa .qa { flex: 1; align-content: center; }
 .demo--flow2 .f2 { display: flex; flex-direction: column; justify-content: center; }
 @media (max-width: 767px) { .skill-card .demo { height: 330px; } }
+
+/* Polaroids: "developing" */
+.polaroids .polaroid, .polaroids .polaroid:nth-child(odd), .polaroids .polaroid:nth-child(even) {
+  --sx: 0px; --sy: 0px; --sc: 1;
+  transform: translate(var(--sx), var(--sy)) rotate(var(--rot, 0deg)) scale(var(--sc));
+  transition: transform .5s var(--ease), opacity .5s var(--ease), box-shadow .3s; }
+.polaroids.is-pre .polaroid { opacity: 0; --sy: -60px; --sc: 1.08; }
+.polaroids .polaroid:not(.is-dropped) { opacity: 0; --sy: -60px; --sc: 1.08; }
+.polaroid .polaroid__img { filter: brightness(1.9) contrast(.25) sepia(.35) blur(1.5px); transition: filter 2.6s ease-out; }
+.polaroid.is-developed .polaroid__img { filter: none; }
+.polaroids .polaroid p { opacity: 0; transition: opacity .6s 1.2s; }
+.polaroids .polaroid.is-developed p { opacity: 1; }
+@media (hover: hover) and (min-width: 768px) {
+  .polaroids .polaroid.is-dropped:hover { --rot: 0deg; --sy: -14px; --sc: 1.08; z-index: 5; box-shadow: 0 22px 40px rgba(21,23,28,.18); }
+}
+.polaroid.is-shake .polaroid__img { animation: shake .45s ease-in-out; }
+@keyframes shake { 20% { transform: translateX(-3px) rotate(-1deg); } 40% { transform: translateX(3px) rotate(1deg); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
+@media (max-width: 767px) {
+  .polaroids .polaroid, .polaroids .polaroid:nth-child(odd), .polaroids .polaroid:nth-child(even) { --rot: 0deg !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .polaroid .polaroid__img { filter: none; }
+  .polaroids .polaroid p { opacity: 1; }
+}
