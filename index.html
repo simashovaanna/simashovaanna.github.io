@@ -54,13 +54,15 @@
         <div class="hero__text reveal">
           <p class="tag tag--accent"><span class="tag__dot" aria-hidden="true"></span>Open to full-time roles</p>
           <p class="label">Product Designer / UX/UI Designer · Kyiv</p>
-          <h1 class="display">I turn complex products into <span class="accent">clear, usable</span> interfaces</h1>
+          <h1 class="display" data-scramble>I turn complex products into <span class="accent">clear, usable</span> interfaces</h1>
           <p class="lead">4 years in Fintech, SaaS, Proptech, E-commerce and iGaming. I design flows, information architecture and design systems — from research to design QA.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/cv/Anna-Simashova-CV.pdf" download>Download CV</a>
-            <a class="btn btn--secondary" href="https://t.me/simashova" target="_blank" rel="noopener">Message on Telegram</a>
+            <a class="btn btn--secondary" href="https://t.me/simashova" target="_blank" rel="noopener" data-plane>Message on Telegram</a>
           </div>
         </div>
+        <div class="fig-cursor" aria-hidden="true" data-fig-cursor><svg viewBox="0 0 16 20" width="22" height="27"><path d="M1 1l13 7-6 2-3 7z" fill="#2E6DB9" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="fig-cursor__name">Anna</span></div>
+        <div class="fig-select" aria-hidden="true" data-fig-select><span class="fig-select__size"></span></div>
         <figure class="portrait reveal" data-portrait>
           <span class="corner corner--tl" aria-hidden="true"></span><span class="corner corner--tr" aria-hidden="true"></span>
           <span class="corner corner--bl" aria-hidden="true"></span><span class="corner corner--br" aria-hidden="true"></span>
@@ -86,7 +88,7 @@
         <div class="nda-strip">
           <span class="label label--on-dark">2024 — 2026</span>
           <p>Under NDA in iGaming: core flows, gamification, multi-brand design systems.</p>
-          <a class="link link--on-dark" href="https://t.me/simashova" target="_blank" rel="noopener">Message on Telegram<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="link link--on-dark" href="https://t.me/simashova" target="_blank" rel="noopener" data-plane>Message on Telegram<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
 
         <ol class="work-list" data-work-list>
@@ -138,8 +140,8 @@
           <h2 class="h2" id="exp-title">Where I worked</h2>
           <p class="small muted">Product teams, a startup and an agency. Most recent first — tap a company to see details.</p>
           <dl class="stats">
-            <div class="stat"><dt class="stat__num">4+</dt><dd>years in product design</dd></div>
-            <div class="stat"><dt class="stat__num">5</dt><dd>industries: Fintech, SaaS, Proptech, E-commerce, iGaming</dd></div>
+            <div class="stat"><dt class="stat__num" data-count="4" data-suffix="+">4+</dt><dd>years in product design</dd></div>
+            <div class="stat"><dt class="stat__num" data-count="5">5</dt><dd>industries: Fintech, SaaS, Proptech, E-commerce, iGaming</dd></div>
           </dl>
           <a class="link" href="/cv/Anna-Simashova-CV.pdf" download>Download full CV<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
@@ -268,16 +270,25 @@
         </div>
 
         <div class="skills-grid">
-          <article class="skill-card reveal">
-            <div class="demo demo--flow" data-demo-flow>
-              <p class="label label--accent">Flow · Sign up → Deposit</p>
-              <div class="flow">
-                <span class="flow__node">Sign up</span><span class="flow__line"></span>
-                <span class="flow__node">Verify</span><span class="flow__line"></span>
-                <span class="flow__node flow__node--dark">Deposit</span><span class="flow__line"></span>
-                <span class="flow__node flow__node--done" aria-label="Done">✓</span>
+          <article class="skill-card reveal" data-demo="flow">
+            <div class="demo demo--flow2" aria-hidden="true">
+              <div class="demo__bar"><span class="label label--accent">Sign up → Deposit</span><span class="label" data-flow-state>Before · 6 steps</span></div>
+              <div class="f2">
+                <div class="f2__notes">
+                  <span class="note note--1">“Where is deposit?”</span>
+                  <span class="note note--2">“Too many forms”</span>
+                  <span class="note note--3">“Lost my bonus”</span>
+                </div>
+                <ol class="f2__steps">
+                  <li class="f2__step">Sign up</li>
+                  <li class="f2__step f2__step--cut">Confirm email</li>
+                  <li class="f2__step">Profile</li>
+                  <li class="f2__step f2__step--cut">Choose bonus</li>
+                  <li class="f2__step f2__step--cut">Verify</li>
+                  <li class="f2__step f2__step--end">Deposit</li>
+                </ol>
+                <span class="f2__user"></span>
               </div>
-              <p class="label">Hover: path animates</p>
             </div>
             <h3 class="h3">UX research &amp; user flows</h3>
             <ul class="dash-list dash-list--small">
@@ -287,16 +298,25 @@
             </ul>
           </article>
 
-          <article class="skill-card reveal">
-            <div class="demo demo--ds" data-demo-ds>
-              <p class="label label--accent" data-token>--bg-accent: #2E6DB9</p>
-              <div class="ds-states">
-                <span class="ds-btn">Default</span>
-                <span class="ds-btn ds-btn--accent">Hover</span>
-                <span class="ds-btn">Pressed</span>
-                <span class="ds-btn ds-btn--disabled">Disabled</span>
+          <article class="skill-card reveal" data-demo="ds">
+            <div class="demo demo--ds2" aria-hidden="true" data-brand="a">
+              <div class="demo__bar"><span class="label label--accent">Tokens · <b data-brand-name>Brand A</b></span><span class="label">1 system · 3 brands</span></div>
+              <div class="ds2">
+                <ul class="ds2__tokens">
+                  <li><i class="sw sw--accent"></i><span>accent</span></li>
+                  <li><i class="sw sw--surface"></i><span>surface</span></li>
+                  <li><i class="sw sw--radius"></i><span>radius</span></li>
+                  <li><i class="sw sw--font">Aa</i><span>font</span></li>
+                </ul>
+                <div class="ds2__preview">
+                  <div class="ds2__card">
+                    <span class="ds2__badge">Daily bonus</span>
+                    <span class="ds2__title">Spin the wheel</span>
+                    <span class="ds2__line"></span><span class="ds2__line ds2__line--s"></span>
+                    <span class="ds2__btn">Claim</span>
+                  </div>
+                </div>
               </div>
-              <button class="ds-toggle" type="button" aria-pressed="false" data-ds-toggle>Toggle: Light ⇄ Brand B</button>
             </div>
             <h3 class="h3">UI &amp; design systems</h3>
             <ul class="dash-list dash-list--small">
@@ -305,14 +325,25 @@
             </ul>
           </article>
 
-          <article class="skill-card reveal">
-            <div class="demo demo--cal">
-              <p class="label label--accent">Day 5 unlocked</p>
-              <ol class="cal" aria-label="Advent calendar, day 5 unlocked">
-                <li class="cal__day is-done">1</li><li class="cal__day is-done">2</li><li class="cal__day is-done">3</li><li class="cal__day is-done">4</li>
-                <li class="cal__day is-today">★</li><li class="cal__day">6</li><li class="cal__day">7</li><li class="cal__day">8</li>
-                <li class="cal__day">9</li><li class="cal__day">10</li><li class="cal__day">11</li><li class="cal__day">12</li>
+          <article class="skill-card reveal" data-demo="cal">
+            <div class="demo demo--cal2">
+              <div class="demo__bar"><span class="label label--accent">Advent calendar</span><span class="label"><span data-cal-count>Day 0</span> of 12</span></div>
+              <div class="cal2__progress" aria-hidden="true"><i data-cal-progress></i></div>
+              <ol class="cal2" aria-label="Advent calendar demo. The star day can be clicked.">
+                <li class="cal2__day" data-prize="🎁"><span>1</span></li>
+                <li class="cal2__day" data-prize="🪙"><span>2</span></li>
+                <li class="cal2__day" data-prize="🎡"><span>3</span></li>
+                <li class="cal2__day" data-prize="🎁"><span>4</span></li>
+                <li class="cal2__day cal2__day--star"><button type="button" class="cal2__star" aria-label="Open today’s prize">★</button></li>
+                <li class="cal2__day is-locked"><span>6</span></li>
+                <li class="cal2__day is-locked"><span>7</span></li>
+                <li class="cal2__day is-locked"><span>8</span></li>
+                <li class="cal2__day is-locked"><span>9</span></li>
+                <li class="cal2__day is-locked"><span>10</span></li>
+                <li class="cal2__day is-locked"><span>11</span></li>
+                <li class="cal2__day is-locked"><span>12</span></li>
               </ol>
+              <p class="label cal2__hint">Tap ★ to open today</p>
             </div>
             <h3 class="h3">Gamification &amp; engagement</h3>
             <ul class="dash-list dash-list--small">
@@ -321,13 +352,22 @@
             </ul>
           </article>
 
-          <article class="skill-card reveal">
-            <div class="demo demo--spec">
-              <div class="spec">
-                <span class="spec__w label label--accent">220</span>
-                <span class="spec__h label label--accent">96</span>
-                <span class="spec__box"><i></i><i></i></span>
-                <ul class="spec__checks label"><li>✓ spacing</li><li>✓ states</li><li>✓ a11y</li></ul>
+          <article class="skill-card reveal" data-demo="qa">
+            <div class="demo demo--qa" aria-hidden="true">
+              <div class="demo__bar"><span class="label label--accent" data-qa-mode>Design</span><span class="label" data-qa-state>Specs</span></div>
+              <div class="qa">
+                <div class="qa__card">
+                  <span class="qa__avatar"></span>
+                  <span class="qa__lines"><i></i><i></i></span>
+                  <span class="qa__btn"></span>
+                  <span class="qa__m qa__m--pad">24</span>
+                  <span class="qa__m qa__m--gap">16</span>
+                  <span class="qa__m qa__m--r">r 12</span>
+                  <span class="qa__diff">2px off</span>
+                </div>
+                <ul class="qa__checks label">
+                  <li>✓ spacing</li><li>✓ states</li><li>✓ a11y</li>
+                </ul>
               </div>
             </div>
             <h3 class="h3">Handoff &amp; design QA</h3>
@@ -377,22 +417,22 @@
         <h3 class="h4 sub-title">Soft skills</h3>
         <ul class="soft-grid">
           <li class="soft-card">
-            <svg class="soft-card__icon" viewBox="0 0 44 44" aria-hidden="true"><circle cx="17" cy="22" r="9" fill="#2E6DB9"/><circle cx="27" cy="22" r="9" fill="none" stroke="#15171C" stroke-width="2.5"/></svg>
+            <svg class="soft-card__icon si si--empathy" viewBox="0 0 64 48" aria-hidden="true"><circle class="si-a" cx="22" cy="28" r="12" fill="#2E6DB9"/><circle class="si-b" cx="38" cy="28" r="12" fill="none" stroke="#15171C" stroke-width="3"/><path class="si-heart" d="M32 14c-2-4-8-4-8 1 0 4 8 8 8 8s8-4 8-8c0-5-6-5-8-1z" fill="#2E6DB9"/></svg>
             <h4 class="h4">Empathy</h4>
             <p class="small muted">I can put myself in someone else’s shoes. It helps me see the product through users’ eyes and design for what they really need.</p>
           </li>
           <li class="soft-card">
-            <svg class="soft-card__icon" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="12" fill="none" stroke="#15171C" stroke-width="2.5"/><path d="M22 10a12 12 0 0 1 12 12H22z" fill="#2E6DB9"/></svg>
+            <svg class="soft-card__icon si si--time" viewBox="0 0 64 48" aria-hidden="true"><circle cx="32" cy="24" r="16" fill="none" stroke="#15171C" stroke-width="3"/><g class="si-ticks" stroke="#15171C" stroke-width="2" stroke-linecap="round"><path d="M32 10v3M46 24h-3M32 38v-3M18 24h3"/></g><path class="si-sector" d="M32 24V8a16 16 0 0 1 16 16z" fill="#2E6DB9"/><path class="si-check" d="M25 24l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <h4 class="h4">Time management</h4>
             <p class="small muted">I plan my time and projects, set priorities between tasks and meet deadlines.</p>
           </li>
           <li class="soft-card">
-            <svg class="soft-card__icon" viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="9" width="16" height="16" rx="2" fill="none" stroke="#15171C" stroke-width="2.5"/><circle cx="28" cy="28" r="8" fill="#2E6DB9"/></svg>
+            <svg class="soft-card__icon si si--adapt" viewBox="0 0 64 48" aria-hidden="true"><rect class="si-sq" x="12" y="8" width="22" height="22" rx="3" fill="none" stroke="#15171C" stroke-width="3"/><rect class="si-ci" x="30" y="20" width="22" height="22" rx="11" fill="#2E6DB9"/></svg>
             <h4 class="h4">Adaptability</h4>
             <p class="small muted">I adapt quickly to new requirements, work formats, teams and niches.</p>
           </li>
           <li class="soft-card">
-            <svg class="soft-card__icon" viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="10" width="18" height="13" rx="4" fill="#2E6DB9"/><rect x="17" y="19" width="18" height="13" rx="4" fill="none" stroke="#15171C" stroke-width="2.5"/></svg>
+            <svg class="soft-card__icon si si--comm" viewBox="0 0 64 48" aria-hidden="true"><g class="si-b1"><rect x="8" y="8" width="28" height="18" rx="6" fill="#2E6DB9"/><g class="si-dots" fill="#fff"><circle cx="16" cy="17" r="2"/><circle cx="22" cy="17" r="2"/><circle cx="28" cy="17" r="2"/></g></g><g class="si-b2"><rect x="26" y="22" width="28" height="18" rx="6" fill="#fff" stroke="#15171C" stroke-width="3"/><path class="si-reply" d="M34 31h12" stroke="#15171C" stroke-width="3" stroke-linecap="round"/></g></svg>
             <h4 class="h4">Communication</h4>
             <p class="small muted">I find common ground with people easily. Open, friendly and respectful communication matters to me.</p>
           </li>
@@ -408,7 +448,7 @@
           <li class="polaroid"><img class="polaroid__img" src="/assets/img/gym.webp" width="432" height="528" alt="Anna’s hand and smartwatch at the gym" loading="lazy"><p>GYM addicted</p></li>
           <li class="polaroid"><img class="polaroid__img" src="/assets/img/exhibitions.webp" width="432" height="528" alt="Anna at an exhibition inside a train car" loading="lazy"><p>Exhibitions</p></li>
           <li class="polaroid"><img class="polaroid__img" src="/assets/img/ukraine.webp" width="432" height="528" alt="Anna in front of a wall that reads “Україна вау, бо ти — вау”" loading="lazy"><p>Proud to be Ukrainian</p></li>
-          <li class="polaroid"><img class="polaroid__img" src="/assets/img/tiffany.webp" width="432" height="528" alt="Anna with her dog Tiffany" loading="lazy"><p>Tiffany, my Entlebucher</p></li>
+          <li class="polaroid" data-paws><img class="polaroid__img" src="/assets/img/tiffany.webp" width="432" height="528" alt="Anna with her dog Tiffany" loading="lazy"><p>Tiffany, my Entlebucher</p></li>
         </ul>
       </div>
     </section>
@@ -420,7 +460,7 @@
         <h2 class="contact__title" id="contact-title">Let’s work together</h2>
         <p class="lead contact__sub">Open to full-time Product / UX/UI Designer roles · Kyiv, remote or hybrid</p>
         <div class="btn-row btn-row--center">
-          <a class="btn btn--accent" href="https://t.me/simashova" target="_blank" rel="noopener">Message on Telegram</a>
+          <a class="btn btn--accent" href="https://t.me/simashova" target="_blank" rel="noopener" data-plane>Message on Telegram</a>
           <a class="btn btn--inverse" href="/cv/Anna-Simashova-CV.pdf" download>Download CV</a>
         </div>
         <p class="contact__links label label--on-dark">
