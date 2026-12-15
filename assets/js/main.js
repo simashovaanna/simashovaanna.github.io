@@ -43,7 +43,7 @@
   const preview = document.querySelector('[data-cover-preview]');
   if (preview && fine && !reduce) {
     document.querySelectorAll('.work-row').forEach((row) => {
-      row.addEventListener('mouseenter', () => { preview.textContent = row.dataset.cover + ' cover'; preview.classList.add('is-visible'); });
+      row.addEventListener('mouseenter', () => { preview.src = row.dataset.cover; preview.classList.add('is-visible'); });
       row.addEventListener('mouseleave', () => preview.classList.remove('is-visible'));
       row.addEventListener('mousemove', (e) => { preview.style.left = e.clientX + 'px'; preview.style.top = e.clientY + 'px'; });
     });
