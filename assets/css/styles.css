@@ -559,3 +559,28 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .soft-card.is-play .si-b { transform: translateX(-5px) scale(1.06); }
 .si-check { stroke: var(--c-accent); }
 .soft-card__icon { background: none; padding: 0; border-radius: 0; }
+
+/* 404: just the polaroid with the sticker, no grid card */
+.collage { width: 480px; height: auto; border: 0; border-radius: 0; background: none; overflow: visible; padding: 16px 24px 28px 8px; }
+.collage__polaroid { position: relative; left: auto; top: auto; width: 100%; padding: 16px 16px 18px; transform: rotate(-4deg); }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-1.5deg) translateY(-4px); } }
+.collage:hover .collage__polaroid { transform: rotate(-1deg) scale(1.02); }
+.collage__polaroid .label { font-size: 13px; }
+.collage__sticker { right: -4px; bottom: 6px; font-size: 64px; padding: 6px 22px; }
+.woof { right: 24px; bottom: 120px; }
+@media (max-width: 900px) { .collage { width: 100%; max-width: 480px; } }
+@media (max-width: 767px) {
+  .collage { height: auto; padding: 8px 12px 24px 4px; }
+  .collage__polaroid { width: 100%; top: auto; padding: 12px 12px 14px; }
+  .collage__sticker { font-size: 44px; right: -2px; bottom: 4px; }
+}
+.collage__sticker { top: -6px; bottom: auto; right: -10px; }
+.woof { top: 70px; bottom: auto; right: -6px; }
+@media (max-width: 767px) {
+  .collage__sticker { top: -4px; right: -4px; }
+  .woof { top: 56px; right: 4px; }
+  .section--tight .work-row__cover { display: none; }
+  .section--tight .work-list { gap: 0; }
+  .section--tight .work-row { grid-template-areas: "num num" "name arrow"; padding: 14px 0; border-bottom: 1px solid var(--c-border); }
+  .section--tight .work-row__name { font-size: 22px; }
+}
