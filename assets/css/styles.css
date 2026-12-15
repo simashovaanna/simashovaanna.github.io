@@ -584,3 +584,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .section--tight .work-row { grid-template-areas: "num num" "name arrow"; padding: 14px 0; border-bottom: 1px solid var(--c-border); }
   .section--tight .work-row__name { font-size: 22px; }
 }
+/* Mobile portrait crop as in Figma (Home — Mobile 375) */
+@media (max-width: 767px) { .portrait__img img { object-position: 50% 4%; transform-origin: 50% 20%; } }
+@media (max-width: 767px) { .portrait { height: 360px; } .portrait__img img { object-position: 50% 0%; transform-origin: 50% 30%; } }
