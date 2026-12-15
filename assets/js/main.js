@@ -70,12 +70,6 @@
     ds.querySelector('[data-token]').textContent = '--bg-accent: ' + (on ? '#7A4FD6' : '#2E6DB9');
   });
 
-  // Polaroids straighten when in view (desktop)
-  const pol = document.querySelector('[data-polaroids]');
-  if (pol && 'IntersectionObserver' in window && !reduce) {
-    const io2 = new IntersectionObserver(([en]) => { if (en.isIntersecting) { setTimeout(() => pol.classList.add('is-straight'), 400); io2.disconnect(); } }, { threshold: 0.6 });
-    io2.observe(pol);
-  }
 })();
 
 /* ================= Motion layer ================= */
@@ -263,27 +257,35 @@
     else inView(card, play, 0.7);
   });
 
-  /* 5. Draggable polaroids (desktop) */
+  /* 5. Polaroids: drop onto the table one by one and develop; hovered photo lifts, neighbours make room */
   const pol = document.querySelector('[data-polaroids]');
-  if (pol && fine) {
-    pol.classList.add('is-draggable');
-    let z = 10;
-    pol.querySelectorAll('.polaroid').forEach((p) => {
-      let sx, sy, ox = 0, oy = 0, lastX = 0, rot = 0;
-      p.addEventListener('pointerdown', (e) => {
-        p.setPointerCapture(e.pointerId); p.classList.add('is-dragging'); p.style.zIndex = ++z;
-        sx = e.clientX - ox; sy = e.clientY - oy; lastX = e.clientX;
-      });
-      p.addEventListener('pointermove', (e) => {
-        if (!p.classList.contains('is-dragging')) return;
-        ox = e.clientX - sx; oy = e.clientY - sy;
-        rot = Math.max(-12, Math.min(12, (e.clientX - lastX) * 0.6)); lastX = e.clientX;
-        p.style.transform = `translate(${ox}px, ${oy}px) rotate(${rot}deg)`;
-      });
-      const end = () => { if (!p.classList.contains('is-dragging')) return; p.classList.remove('is-dragging'); rot = (Math.random() * 8 - 4); p.style.transform = `translate(${ox}px, ${oy}px) rotate(${rot}deg)`; };
-      p.addEventListener('pointerup', end); p.addEventListener('pointercancel', end);
-      p.addEventListener('dragstart', (e) => e.preventDefault());
-    });
+  if (pol) {
+    const items = [...pol.querySelectorAll('.polaroid')];
+    const rots = [-5, 4, -3, 5, -4, 3];
+    items.forEach((p, i) => { p.style.setProperty('--rot', rots[i % rots.length] + 'deg'); });
+    if (reduce) pol.classList.add('is-dropped', 'is-developed');
+    else {
+      pol.classList.add('is-pre');
+      const desktop = window.matchMedia('(min-width: 768px)').matches;
+      if (desktop) {
+        inView(pol, () => {
+          pol.classList.remove('is-pre');
+          items.forEach((p, i) => setTimeout(() => { p.classList.add('is-dropped'); setTimeout(() => p.classList.add('is-developed'), 350); }, i * 220));
+        }, 0.4);
+      } else {
+        pol.classList.remove('is-pre');
+        items.forEach((p) => { p.classList.add('is-dropped'); inView(p, () => p.classList.add('is-developed'), 0.6); });
+      }
+      if (fine) {
+        items.forEach((p, i) => {
+          p.addEventListener('mouseenter', () => {
+            items.forEach((q, j) => q.style.setProperty('--sx', j < i ? '-30px' : j > i ? '30px' : '0px'));
+            p.classList.remove('is-shake'); void p.offsetWidth; p.classList.add('is-shake');
+          });
+        });
+        pol.addEventListener('mouseleave', () => items.forEach((q) => q.style.setProperty('--sx', '0px')));
+      }
+    }
   }
 
   /* 6. Paw prints over Tiffany's photo */
