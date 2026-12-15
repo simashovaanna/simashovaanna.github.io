@@ -473,7 +473,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .polaroid { position: relative; }
 
 /* 6. Paws, 404 */
-.paw { position: fixed; z-index: 60; width: 18px; height: 18px; pointer-events: none; color: var(--c-accent); animation: paw 1.2s ease-out forwards; }
+.paw-unused { position: fixed; z-index: 60; width: 18px; height: 18px; pointer-events: none; color: var(--c-accent); animation: paw 1.2s ease-out forwards; }
 @keyframes paw { 0% { opacity: 0; transform: scale(.4) rotate(var(--r)); } 15% { opacity: .9; transform: scale(1) rotate(var(--r)); } 100% { opacity: 0; transform: scale(1) rotate(var(--r)); } }
 .collage__polaroid { animation: sway 4s ease-in-out infinite; }
 @keyframes sway { 0%, 100% { transform: translateX(-52%) rotate(-4deg); } 50% { transform: translateX(-52%) rotate(-1.5deg) translateY(-3px); } }
@@ -531,3 +531,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .polaroid .polaroid__img { filter: none; }
   .polaroids .polaroid p { opacity: 1; }
 }
+
+/* Living portrait (level 1, before the AI video loop) */
+.portrait__img img { animation: breathe 7s ease-in-out infinite; transform-origin: 50% 40%; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025) translateY(-3px); } }
+.portrait__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .portrait__img img { animation: none; } .portrait__video { display: none; } }
