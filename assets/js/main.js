@@ -259,13 +259,18 @@
     }, 0.8);
   });
 
-  /* 7. Soft skill icons: play on hover (desktop) or once in view (touch) */
-  document.querySelectorAll('.soft-card').forEach((card) => {
-    if (reduce) return;
-    const play = () => { card.classList.remove('is-play'); void card.offsetWidth; card.classList.add('is-play'); };
-    if (fine) { card.addEventListener('mouseenter', play); card.addEventListener('mouseleave', () => card.classList.remove('is-play')); }
-    else inView(card, play, 0.7);
-  });
+  /* 7. Soft skill icons: play in turn while the cards are on screen, and on hover */
+  const softCards = [...document.querySelectorAll('.soft-card')];
+  if (softCards.length && !reduce) {
+    const play = (card) => { card.classList.remove('is-play'); void card.offsetWidth; card.classList.add('is-play'); };
+    softCards.forEach((c) => fine && c.addEventListener('mouseenter', () => play(c)));
+    loopInView(softCards[0].parentElement, async () => {
+      for (const c of softCards) { play(c); await sleep(900); }
+      await sleep(2600);
+      softCards.forEach((c) => c.classList.remove('is-play'));
+      await sleep(600);
+    });
+  }
 
   /* 5. Polaroids: drop onto the table one by one and develop; hovered photo lifts, neighbours make room */
   const pol = document.querySelector('[data-polaroids]');

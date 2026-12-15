@@ -537,3 +537,24 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025) translateY(-3px); } }
 .portrait__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (prefers-reduced-motion: reduce) { .portrait__img img { animation: none; } .portrait__video { display: none; } }
+
+/* 404 photo keeps its 4:3 frame */
+.collage__img { height: auto; display: block; }
+
+/* Soft skills: bigger, clearer motion */
+.soft-card { transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.soft-card__icon { width: 96px; height: 72px; padding: 6px 10px; margin-bottom: 12px; border-radius: 14px; background: var(--c-page); box-sizing: content-box; }
+@media (hover: hover) { .soft-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); } }
+.soft-card.is-play .si-a { transform: translateX(9px) scale(1.08); }
+.soft-card.is-play .si-b { transform: translateX(-9px) scale(1.08); }
+.soft-card.is-play .si-heart { transform: translateY(-8px) scale(1.4); }
+@keyframes beat { 50% { transform: translateY(-8px) scale(1.75); } }
+.soft-card.is-play .si-sq { transform: translate(18px, 12px) rotate(180deg); }
+.soft-card.is-play .si-ci { transform: translate(-18px, -12px) scale(1.1); }
+@keyframes bob { 50% { transform: translateY(-7px) rotate(-3deg); } }
+@keyframes dot { 50% { transform: translateY(-4px); opacity: .3; } }
+.soft-card.is-play .si--time circle { animation: ring .9s var(--ease); }
+@keyframes ring { 40% { transform: scale(1.12); } }
+.soft-card.is-play .si-a { transform: translateX(5px) scale(1.06); }
+.soft-card.is-play .si-b { transform: translateX(-5px) scale(1.06); }
+.si-check { stroke: var(--c-accent); }
