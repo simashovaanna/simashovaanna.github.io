@@ -147,24 +147,34 @@
     const cta = heroInner.querySelector('.btn--primary');
     const portrait = heroInner.querySelector('.portrait');
     let userHere = false;
-    heroInner.addEventListener('mouseenter', () => { userHere = true; cur.classList.remove('is-on'); sel.classList.remove('is-on'); });
-    heroInner.addEventListener('mouseleave', () => { userHere = false; });
-    const show = (r) => { sel.style.left = r.x - 4 + 'px'; sel.style.top = r.y - 2 + 'px'; sel.style.width = r.w + 8 + 'px'; sel.style.height = r.h + 4 + 'px'; sel.querySelector('span').textContent = Math.round(r.w) + ' × ' + Math.round(r.h); sel.classList.add('is-on'); };
+        const show = (r) => { sel.style.left = r.x - 4 + 'px'; sel.style.top = r.y - 2 + 'px'; sel.style.width = r.w + 8 + 'px'; sel.style.height = r.h + 4 + 'px'; sel.querySelector('span').textContent = Math.round(r.w) + ' × ' + Math.round(r.h); sel.classList.add('is-on'); };
     (async () => {
-      await sleep(2600);
+      await sleep(500);
+      let first = true;
       while (true) {
         if (document.hidden || userHere || window.scrollY > 600) { await sleep(1000); continue; }
         cur.classList.add('is-on');
+        if (first) { const r0 = accent ? rel(accent) : { x: 40, y: 40, w: 0, h: 0 }; x = r0.x + r0.w * .3; y = r0.y + r0.h + 60; cur.style.transform = `translate(${x}px, ${y}px)`; first = false; }
         if (accent) { const r = rel(accent); await place(r.x + r.w * .8, r.y + r.h * .7); show(r); await sleep(1600); sel.classList.remove('is-on'); }
         if (userHere) continue;
         if (cta) { const r = rel(cta); await place(r.x + r.w * .6, r.y + r.h * .55); cta.classList.add('is-fig-hover'); await sleep(1300); cta.classList.remove('is-fig-hover'); }
         if (userHere) continue;
         if (portrait) { const r = rel(portrait); await place(r.x + r.w * .3, r.y + r.h * .25, 1200); show(r); await sleep(1400); sel.classList.remove('is-on'); }
-        await place(x - 60, y + 120, 1000);
+        await place(x - 60, y + 120, 800);
         cur.classList.remove('is-on');
-        await sleep(5000);
+        await sleep(3500);
       }
     })();
+  }
+
+  /* Living portrait: an AI video loop plays over the photo when data-video is set */
+  const lp = document.querySelector('[data-portrait][data-video]');
+  if (lp && !reduce) {
+    const v = document.createElement('video');
+    Object.assign(v, { muted: true, loop: true, autoplay: true, playsInline: true, preload: 'auto' });
+    v.className = 'portrait__video'; v.setAttribute('aria-hidden', 'true'); v.src = lp.dataset.video;
+    v.addEventListener('canplay', () => lp.querySelector('.portrait__img').appendChild(v), { once: true });
+    v.load();
   }
 
   /* 3a. Flow demo: research notes → problem steps flagged → simplified flow, a user dot walks it */
@@ -287,21 +297,6 @@
       }
     }
   }
-
-  /* 6. Paw prints over Tiffany's photo */
-  const pawSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="6" r="2.2"/><circle cx="14.5" cy="6" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/></svg>';
-  document.querySelectorAll('[data-paws]').forEach((el) => {
-    if (reduce || !fine) return;
-    let lx = 0, ly = 0, side = 1;
-    el.addEventListener('pointermove', (e) => {
-      if (Math.hypot(e.clientX - lx, e.clientY - ly) < 38) return;
-      const ang = Math.atan2(e.clientY - ly, e.clientX - lx) * 180 / Math.PI + 90;
-      lx = e.clientX; ly = e.clientY; side *= -1;
-      const p = document.createElement('span'); p.className = 'paw'; p.innerHTML = pawSvg;
-      p.style.left = (e.clientX - 9 + side * 7) + 'px'; p.style.top = (e.clientY - 9) + 'px'; p.style.setProperty('--r', ang + 'deg');
-      document.body.appendChild(p); setTimeout(() => p.remove(), 1300);
-    });
-  });
 
   /* 404: sticker says woof and peels */
   const sticker = document.querySelector('.collage__sticker'), woof = document.querySelector('.woof');
