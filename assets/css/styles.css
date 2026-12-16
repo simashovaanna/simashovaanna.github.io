@@ -652,3 +652,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .demo--cal2 { justify-content: flex-start; }
   .cal2__day.is-open::after { font-size: 16px; }
 }
+@media (max-width: 767px) {
+  .contact__links { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 10px; }
+  .contact__links span { display: inline; }
+  .contact__links a { padding: 10px 0; }
+}
