@@ -89,6 +89,9 @@
 
 /* ================= Motion layer ================= */
 (() => {
+  const UK = document.documentElement.lang === 'uk';
+  const T = UK ? { before: 'До · 6 кроків', friction: 'Знайдено тертя', after: 'Після · 3 кроки', brand: 'Бренд', day: 'День', design: 'Дизайн', build: 'Білд', specs: 'Специфікації', qa: 'QA-перевірка', ok: 'Відповідає дизайну', woof: 'Гав!' }
+                 : { before: 'Before · 6 steps', friction: 'Friction found', after: 'After · 3 steps', brand: 'Brand', day: 'Day', design: 'Design', build: 'Build', specs: 'Specs', qa: 'QA review', ok: 'Matches design', woof: 'Woof!' };
   document.documentElement.classList.add('js');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -230,15 +233,15 @@
     };
     const run = async () => {
       f2.classList.remove('is-simple'); cuts.forEach((c) => c.classList.remove('is-flag')); demo.classList.remove('is-play');
-      state.textContent = 'Before · 6 steps'; user.style.opacity = 0;
+      state.textContent = T.before; user.style.opacity = 0;
       await sleep(600); demo.classList.add('is-play');
       await sleep(1400); for (const c of cuts) { c.classList.add('is-flag'); await sleep(250); }
-      state.textContent = 'Friction found';
-      await sleep(1200); f2.classList.add('is-simple'); state.textContent = 'After · 3 steps';
+      state.textContent = T.friction;
+      await sleep(1200); f2.classList.add('is-simple'); state.textContent = T.after;
       await sleep(800); await walk();
       await sleep(2200);
     };
-    if (reduce) { demo.classList.add('is-play'); f2.classList.add('is-simple'); state.textContent = 'After · 3 steps'; }
+    if (reduce) { demo.classList.add('is-play'); f2.classList.add('is-simple'); state.textContent = T.after; }
     else loopInView(flow, run);
   }
 
@@ -246,7 +249,7 @@
   const ds = document.querySelector('[data-demo="ds"] .demo');
   if (ds && !reduce) {
     const name = ds.querySelector('[data-brand-name]');
-    const brands = [['a', 'Brand A'], ['b', 'Brand B'], ['c', 'Brand C']];
+    const brands = [['a', T.brand + ' A'], ['b', T.brand + ' B'], ['c', T.brand + ' C']];
     let i = 0;
     loopInView(ds, async () => { await sleep(2200); i = (i + 1) % 3; ds.classList.add('is-swap'); await sleep(150); ds.dataset.brand = brands[i][0]; name.textContent = brands[i][1]; ds.classList.remove('is-swap'); });
   }
@@ -256,7 +259,7 @@
   if (cal) {
     const days = [...cal.querySelectorAll('.cal2__day[data-prize]')];
     const count = cal.querySelector('[data-cal-count]'), bar = cal.querySelector('[data-cal-progress]');
-    const set = (n) => { count.textContent = 'Day ' + n; bar.style.width = (n / 12 * 100) + '%'; };
+    const set = (n) => { count.textContent = T.day + ' ' + n; bar.style.width = (n / 12 * 100) + '%'; };
     const run = async () => {
       days.forEach((d) => d.classList.remove('is-open')); set(0); await sleep(700);
       for (let k = 0; k < days.length; k++) { days[k].classList.add('is-open'); set(k + 1); await sleep(550); }
@@ -272,12 +275,12 @@
   if (qa) {
     const mode = qa.querySelector('[data-qa-mode]'), st = qa.querySelector('[data-qa-state]');
     const run = async () => {
-      qa.className = 'demo demo--qa'; mode.textContent = 'Design'; st.textContent = 'Specs';
+      qa.className = 'demo demo--qa'; mode.textContent = T.design; st.textContent = T.specs;
       await sleep(700); qa.classList.add('s1'); await sleep(2000);
-      qa.classList.remove('s1'); qa.classList.add('s2'); mode.textContent = 'Build'; st.textContent = 'QA review'; await sleep(1800);
-      qa.classList.remove('s2'); qa.classList.add('s3'); st.textContent = 'Matches design'; await sleep(2600);
+      qa.classList.remove('s1'); qa.classList.add('s2'); mode.textContent = T.build; st.textContent = T.qa; await sleep(1800);
+      qa.classList.remove('s2'); qa.classList.add('s3'); st.textContent = T.ok; await sleep(2600);
     };
-    if (reduce) { qa.classList.add('s3'); st.textContent = 'Matches design'; } else loopInView(qa, run);
+    if (reduce) { qa.classList.add('s3'); st.textContent = T.ok; } else loopInView(qa, run);
   }
 
   /* 7. Soft skill icons: play in turn while the cards are on screen, and on hover */
@@ -328,7 +331,7 @@
   const sticker = document.querySelector('.collage__sticker'), woof = document.querySelector('.woof');
   if (sticker && woof) sticker.addEventListener('click', (e) => {
     sticker.classList.toggle('is-peel');
-    woof.textContent = 'Woof!'; woof.classList.add('is-on');
+    woof.textContent = T.woof; woof.classList.add('is-on');
     if (!reduce) confetti(e.clientX, e.clientY, 18);
     setTimeout(() => woof.classList.remove('is-on'), 1600);
   });
