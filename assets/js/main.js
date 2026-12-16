@@ -442,3 +442,23 @@
     img.addEventListener('error', () => hide(img));
   });
 })();
+
+/* Back to top: floating button after one screen of scroll + button at the end of a case */
+(() => {
+  const fab = document.querySelector('[data-to-top]');
+  const btns = [fab, ...document.querySelectorAll('[data-to-top-btn]')].filter(Boolean);
+  if (!btns.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btns.forEach(b => b.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    const t = document.querySelector('.case-back'); if (t) t.focus({ preventScroll: true });
+  }));
+  if (!fab) return;
+  fab.hidden = false;
+  let on = false;
+  const upd = () => {
+    const v = scrollY > innerHeight;
+    if (v !== on) { on = v; fab.classList.toggle('is-visible', v); fab.tabIndex = v ? 0 : -1; fab.setAttribute('aria-hidden', String(!v)); }
+  };
+  upd(); addEventListener('scroll', upd, { passive: true });
+})();
