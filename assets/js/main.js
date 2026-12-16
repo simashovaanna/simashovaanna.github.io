@@ -192,6 +192,24 @@
     v.load();
   }
 
+  /* About: the path draws from engineer to product designer, the last stop becomes a star */
+  const path = document.querySelector('[data-path]');
+  if (path) {
+    const steps = [...path.querySelectorAll('li')];
+    if (reduce) { path.style.setProperty('--path', 1); steps.forEach((s) => s.classList.add('is-reached')); path.classList.add('is-done'); }
+    else {
+      path.classList.add('is-pre'); path.style.setProperty('--path', 0);
+      inView(path, async () => {
+        for (let k = 0; k < steps.length; k++) {
+          path.style.setProperty('--path', k / (steps.length - 1));
+          await sleep(k === 0 ? 100 : 650);
+          steps[k].classList.add('is-reached');
+        }
+        await sleep(200); path.classList.add('is-done');
+      }, 0.5);
+    }
+  }
+
   /* 3a. Flow demo: research notes → problem steps flagged → simplified flow, a user dot walks it */
   const flow = document.querySelector('[data-demo="flow"]');
   if (flow) {
