@@ -39,13 +39,28 @@
     });
   });
 
-  // Work: cover preview follows the cursor (desktop only)
-  const preview = document.querySelector('[data-cover-preview]');
-  if (preview && fine && !reduce) {
-    document.querySelectorAll('.work-row').forEach((row) => {
-      row.addEventListener('mouseenter', () => { preview.src = row.dataset.cover; preview.classList.add('is-visible'); });
-      row.addEventListener('mouseleave', () => preview.classList.remove('is-visible'));
-      row.addEventListener('mousemove', (e) => { preview.style.left = e.clientX + 'px'; preview.style.top = e.clientY + 'px'; });
+  // Work: each project preview floats beside its title, in its own spot, and drifts a little with the cursor
+  const list = document.querySelector('[data-work-list]');
+  if (list && fine && !reduce) {
+    const spots = [{ x: .36, r: -3 }, { x: .43, r: 2.5 }, { x: .37, r: -2 }, { x: .45, r: 3 }, { x: .39, r: -2.5 }];
+    const rows = [...list.querySelectorAll('.work-row')];
+    rows.forEach((row, i) => {
+      const f = document.createElement('div'); f.className = 'work-float'; f.setAttribute('aria-hidden', 'true');
+      const img = document.createElement('img'); img.src = row.dataset.cover; img.alt = ''; img.loading = 'lazy'; f.appendChild(img);
+      list.appendChild(f);
+      const s = spots[i % spots.length]; f.style.setProperty('--fr', s.r + 'deg');
+      const place = () => {
+        const lr = list.getBoundingClientRect(), rr = row.getBoundingClientRect();
+        f.style.left = (lr.width * s.x) + 'px';
+        f.style.top = (rr.top - lr.top + rr.height / 2 - f.offsetHeight / 2) + 'px';
+      };
+      row.addEventListener('mouseenter', () => { place(); f.classList.add('is-on'); });
+      row.addEventListener('mouseleave', () => { f.classList.remove('is-on'); f.style.setProperty('--px', '0px'); f.style.setProperty('--py', '0px'); });
+      row.addEventListener('mousemove', (e) => {
+        const rr = row.getBoundingClientRect();
+        f.style.setProperty('--px', ((e.clientX - rr.left) / rr.width - .5) * 40 + 'px');
+        f.style.setProperty('--py', ((e.clientY - rr.top) / rr.height - .5) * 16 + 'px');
+      });
     });
   }
 
@@ -246,18 +261,6 @@
     };
     if (reduce) { qa.classList.add('s3'); st.textContent = 'Matches design'; } else loopInView(qa, run);
   }
-
-  /* 4. Count-up numbers */
-  document.querySelectorAll('[data-count]').forEach((el) => {
-    const to = +el.dataset.count, suf = el.dataset.suffix || '';
-    if (reduce) return;
-    el.textContent = '0' + suf;
-    inView(el, () => {
-      const t0 = performance.now(), d = 1200;
-      const tick = (t) => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    }, 0.8);
-  });
 
   /* 7. Soft skill icons: play in turn while the cards are on screen, and on hover */
   const softCards = [...document.querySelectorAll('.soft-card')];
