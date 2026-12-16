@@ -387,7 +387,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* 3b. Design system: tokens → brands */
 .demo--ds2 { --b-accent: #2E6DB9; --b-surface: #FFFFFF; --b-radius: 10px; --b-font: var(--f-sans); --b-ink: #15171C; }
-.demo--ds2[data-brand="b"] { --b-accent: #7A4FD6; --b-surface: #F6F1FF; --b-radius: 22px; --b-font: Georgia, "Times New Roman", serif; }
+.demo--ds2[data-brand="b"] { --b-accent: #A9561F; --b-surface: #FBF6F1; --b-radius: 22px; --b-font: Georgia, "Times New Roman", serif; }
 .demo--ds2[data-brand="c"] { --b-accent: #0E8A5F; --b-surface: #15171C; --b-radius: 4px; --b-font: var(--f-mono); --b-ink: #FFFFFF; }
 .ds2 { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; }
 .ds2__tokens { display: flex; flex-direction: column; gap: 8px; }
