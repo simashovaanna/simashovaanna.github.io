@@ -368,3 +368,77 @@
     });
   });
 })();
+
+/* ===== Case pages: reading progress, TOC, tabs, lightbox ===== */
+(() => {
+  if (!document.body.classList.contains('case-page')) return;
+  const bar = document.querySelector('[data-progress]');
+  const article = document.querySelector('.case');
+  let ticking = false;
+  const upd = () => {
+    ticking = false;
+    if (!bar || !article) return;
+    const r = article.getBoundingClientRect();
+    const total = r.height - innerHeight;
+    const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+    bar.style.transform = `scaleX(${p})`;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+
+  const links = [...document.querySelectorAll('[data-toc] a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const secs = [...document.querySelectorAll('.case-sec')];
+  if ('IntersectionObserver' in window && secs.length) {
+    const vis = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target));
+      const cur = secs.find(s => vis.has(s));
+      if (!cur) return;
+      links.forEach(a => { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+      const a = map.get(cur.id);
+      if (a) { a.classList.add('is-active'); a.setAttribute('aria-current', 'true'); }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    secs.forEach(s => io.observe(s));
+  }
+
+  document.querySelectorAll('[data-tabs]').forEach(g => {
+    const tabs = [...g.querySelectorAll('[role="tab"]')];
+    const sel = t => tabs.forEach(b => {
+      const on = b === t;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      if (on) b.focus({ preventScroll: true });
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => sel(t));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          sel(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]);
+        }
+      });
+    });
+  });
+
+  const dlg = document.querySelector('[data-lightbox]');
+  if (dlg && dlg.showModal) {
+    const big = dlg.querySelector('img');
+    document.querySelectorAll('.case-fig img').forEach(img => {
+      img.addEventListener('click', () => {
+        big.src = img.currentSrc || img.src; big.alt = img.alt;
+        dlg.showModal();
+      });
+    });
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target === big || e.target.closest('[data-lightbox-close]')) dlg.close(); });
+  }
+})();
+
+/* Case figures whose image is not uploaded yet stay hidden instead of showing a broken image */
+(() => {
+  const hide = img => { const f = img.closest('.case-fig'); if (f) f.classList.add('is-missing'); };
+  document.querySelectorAll('.case-fig img').forEach(img => {
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc) hide(img);
+    img.addEventListener('error', () => hide(img));
+  });
+})();
