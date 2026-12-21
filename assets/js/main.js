@@ -486,3 +486,48 @@
     track.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
   });
 })();
+
+/* "On this page" dropdown (mobile/tablet) */
+(function () {
+  var root = document.querySelector('[data-jump]');
+  if (!root) return;
+  var btn = root.querySelector('.case-jump__btn');
+  var list = root.querySelector('.case-jump__list');
+  var cur = root.querySelector('[data-jump-cur]');
+  var links = [].slice.call(list.querySelectorAll('a'));
+  var secs = [].slice.call(document.querySelectorAll('.case-sec'));
+  function setCur(id) {
+    links.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('is-active', on);
+      if (on) { a.setAttribute('aria-current', 'true'); cur.textContent = a.textContent; } else a.removeAttribute('aria-current');
+    });
+  }
+  function open(v) { btn.setAttribute('aria-expanded', v); list.hidden = !v; }
+  btn.addEventListener('click', function () { open(btn.getAttribute('aria-expanded') !== 'true'); });
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1), el = document.getElementById(id);
+      open(false);
+      if (!el) return;
+      e.preventDefault();
+      setCur(id);
+      // lazy images above the target change the layout while we scroll: jump, then re-check twice
+      var go = function () { el.scrollIntoView({ behavior: 'auto', block: 'start' }); };
+      go(); setTimeout(go, 350); setTimeout(go, 900);
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+    });
+  });
+  document.addEventListener('click', function (e) { if (!root.contains(e.target)) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !list.hidden) { open(false); btn.focus(); } });
+  cur.textContent = links.length ? links[0].textContent : '';
+  if (links.length) links[0].classList.add('is-active');
+  function onScroll() {
+    var y = 175, best = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= y) best = s; });
+    if (best) setCur(best.id);
+  }
+  var t = 0;
+  window.addEventListener('scroll', function () { if (!t) t = requestAnimationFrame(function () { t = 0; onScroll(); }); }, { passive: true });
+  onScroll();
+})();
