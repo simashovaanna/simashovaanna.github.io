@@ -462,3 +462,27 @@
   };
   upd(); addEventListener('scroll', upd, { passive: true });
 })();
+
+/* CJM carousel: update counter and dots while swiping */
+(function () {
+  document.querySelectorAll('[data-cjm]').forEach(function (root) {
+    var track = root.querySelector('.cjm__track');
+    var cards = root.querySelectorAll('.cjm-card');
+    var dots = root.querySelectorAll('.cjm-dot');
+    var cur = root.querySelector('[data-cjm-cur]');
+    if (!track || !cards.length) return;
+    var raf = 0;
+    function update() {
+      raf = 0;
+      var left = track.scrollLeft, best = 0, bestD = Infinity;
+      cards.forEach(function (c, i) {
+        var d = Math.abs(c.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft) - left);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) best = cards.length - 1;
+      dots.forEach(function (d, i) { d.classList.toggle('is-on', i === best); });
+      if (cur) cur.textContent = best + 1;
+    }
+    track.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  });
+})();
