@@ -470,6 +470,9 @@
     var cards = root.querySelectorAll('.cjm-card');
     var dots = root.querySelectorAll('.cjm-dot');
     var cur = root.querySelector('[data-cjm-cur]');
+    var sec = root.closest('.case-sec');
+    var strip = sec && sec.querySelector('[data-cjm-strip]');
+    var cols = strip ? [].slice.call(strip.querySelectorAll('.cjm-strip__col')) : [];
     if (!track || !cards.length) return;
     var raf = 0;
     function update() {
@@ -482,8 +485,15 @@
       if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) best = cards.length - 1;
       dots.forEach(function (d, i) { d.classList.toggle('is-on', i === best); });
       if (cur) cur.textContent = best + 1;
+      cols.forEach(function (c, i) { c.classList.toggle('is-on', i === best); c.setAttribute('aria-current', i === best ? 'true' : 'false'); });
     }
     track.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    cols.forEach(function (c, i) {
+      c.addEventListener('click', function () {
+        var pl = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+        track.scrollTo({ left: cards[i].offsetLeft - pl, behavior: 'smooth' });
+      });
+    });
   });
 })();
 
@@ -530,4 +540,18 @@
   var t = 0;
   window.addEventListener('scroll', function () { if (!t) t = requestAnimationFrame(function () { t = 0; onScroll(); }); }, { passive: true });
   onScroll();
+})();
+
+/* In-case links (problem cards -> flows, UI blocks): scroll again after lazy images settle */
+(function () {
+  document.querySelectorAll('a.tx-link[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: 'auto', block: 'start' });
+      setTimeout(function () { t.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 350);
+      setTimeout(function () { t.scrollIntoView({ behavior: 'auto', block: 'start' }); history.replaceState(null, '', a.getAttribute('href')); }, 900);
+    });
+  });
 })();
