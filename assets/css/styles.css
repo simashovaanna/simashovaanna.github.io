@@ -439,7 +439,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .demo--qa.s2 .qa__m { opacity: 0; }
 .qa__checks { display: flex; flex-direction: column; gap: 8px; }
 .qa__checks li { opacity: .25; transition: opacity .3s, color .3s; }
-.demo--qa.s3 .qa__checks li { opacity: 1; color: #0E8A5F; }
+.demo--qa.s3 .qa__checks li { opacity: 1; color: #0B6E4B; }
 .demo--qa.s3 .qa__checks li:nth-child(2) { transition-delay: .2s; } .demo--qa.s3 .qa__checks li:nth-child(3) { transition-delay: .4s; }
 
 /* 7. Soft skill icons */
@@ -515,10 +515,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transform: translate(var(--sx), var(--sy)) rotate(var(--rot, 0deg)) scale(var(--sc));
   transition: transform .5s var(--ease), opacity .5s var(--ease), box-shadow .3s; }
 .polaroids.is-pre .polaroid { opacity: 0; --sy: -60px; --sc: 1.08; }
-.polaroids .polaroid:not(.is-dropped) { opacity: 0; --sy: -60px; --sc: 1.08; }
-.polaroid .polaroid__img { filter: brightness(1.9) contrast(.25) sepia(.35) blur(1.5px); transition: filter 2.6s ease-out; }
+.js .polaroids .polaroid:not(.is-dropped) { opacity: 0; --sy: -60px; --sc: 1.08; }
+.js .polaroid .polaroid__img { filter: brightness(1.9) contrast(.25) sepia(.35) blur(1.5px); transition: filter 2.6s ease-out; }
 .polaroid.is-developed .polaroid__img { filter: none; }
-.polaroids .polaroid p { opacity: 0; transition: opacity .6s 1.2s; }
+.js .polaroids .polaroid p { opacity: 0; transition: opacity .6s 1.2s; }
 .polaroids .polaroid.is-developed p { opacity: 1; }
 @media (hover: hover) and (min-width: 768px) {
   .polaroids .polaroid.is-dropped:hover { --rot: 0deg; --sy: -14px; --sc: 1.08; z-index: 5; box-shadow: 0 22px 40px rgba(21,23,28,.18); }
@@ -1662,3 +1662,20 @@ html[lang="uk"] .sm__head { font-size: 14px; hyphens: manual; }
   .tools .pills li { display: inline; padding: 0; background: none; border: 0; font: inherit; white-space: nowrap; }
   .tools .pills li:not(:last-child)::after { content: ", "; white-space: normal; color: var(--c-text-2); }
 }
+
+/* ===== Review fixes ===== */
+@media (max-width: 1100px) { .case-next__card { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } .case-next__img { order: -1; } }
+@media (min-width: 768px) and (max-width: 900px) { .path__role { max-width: 9ch; } }
+.nav__extra { display: none; }
+@media (max-width: 900px) { .nav__extra { display: block; } .nav__extra a { color: var(--c-accent); } .nav__list li:not(.nav__extra) + .nav__extra { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--c-border); } }
+/* zoom button: pictures of three cases have the sign drawn inside, there the button shows only on focus */
+.case-fig__frame { position: relative; }
+.fig-zoom { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--c-border); border-radius: 50%; background: #fff; color: var(--c-ink); cursor: zoom-in; opacity: 0; transition: opacity .2s; }
+.fig-zoom svg { width: 18px; height: 18px; }
+.fig-zoom:focus-visible { opacity: 1; outline: none; box-shadow: var(--focus-ring); }
+@media (max-width: 767px) {
+  .lang-switch__item { height: 40px; min-width: 44px; } .lang-switch { padding: 2px; }
+  .contact__links a { padding: 13px 4px; }
+  .tx-link { display: inline-block; padding: 12px 0; margin: -6px 0; }
+}
+@media (min-width: 768px) { .fig-zoom--on { top: auto; bottom: 16px; right: 16px; opacity: 1; } .fig-zoom--on:hover, .case-fig__frame:hover .fig-zoom--on { background: var(--c-accent); border-color: var(--c-accent); color: #fff; } }

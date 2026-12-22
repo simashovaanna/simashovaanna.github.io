@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found — Anna Simashova</title>
-  <meta name="description" content="Product / UX/UI Designer in Kyiv. 4 years in Fintech, SaaS, Proptech, E-commerce and iGaming: flows, information architecture and design systems, from research to design QA.">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Product / UX/UI Designer in Kyiv. 4+ years in Fintech, SaaS, Proptech, E-commerce and iGaming: flows, information architecture and design systems, from research to design QA.">
   <link rel="alternate" hreflang="en" href="https://simashovaanna.github.io/">
   <link rel="alternate" hreflang="uk" href="https://simashovaanna.github.io/uk/">
   <meta property="og:title" content="Anna Simashova — Product / UX/UI Designer">
@@ -15,11 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=1797944954">
-  <link rel="stylesheet" href="/assets/css/motion.css?v=1797944954">
-  <script src="/assets/js/transition.js?v=1797944954"></script>
-  <script defer src="/assets/js/main.js?v=1797944954"></script>
-  <script defer src="/assets/js/motion.js?v=1797944954"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=1797947683">
+  <link rel="stylesheet" href="/assets/css/motion.css?v=1797947683">
+  <script src="/assets/js/transition.js?v=1797947683"></script>
+  <script defer src="/assets/js/main.js?v=1797947683"></script>
+  <script defer src="/assets/js/motion.js?v=1797947683"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,6 +35,8 @@
           <li><a href="/#skills">Skills</a></li>
           <li><a href="/#about">About</a></li>
           <li><a href="/#contact">Contact</a></li>
+          <li class="nav__extra"><a href="/cv/Anna-Simashova-CV.pdf" download>Download CV</a></li>
+          <li class="nav__extra"><a href="https://t.me/simashova" target="_blank" rel="noopener">Message on Telegram</a></li>
         </ul>
       </nav>
       <div class="site-header__actions">
@@ -94,21 +97,21 @@
             <span class="work-row__num">03</span>
             <img class="work-row__cover" src="/assets/img/cover-0cm.webp" width="1600" height="1200" alt="" loading="lazy">
             <span class="work-row__name">0cm</span>
-            <span class="work-row__meta"><span class="label">E-commerce · Redesign</span><span class="label">2023–24</span></span>
+            <span class="work-row__meta"><span class="label">E-commerce · Redesign</span><span class="label">2024</span></span>
             <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </a></li>
           <li><a class="work-row" href="/work/crateaway/" data-cover="/assets/img/cover-crateaway.webp">
             <span class="work-row__num">04</span>
             <img class="work-row__cover" src="/assets/img/cover-crateaway.webp" width="1600" height="1200" alt="" loading="lazy">
             <span class="work-row__name">CrateAway</span>
-            <span class="work-row__meta"><span class="label">E-commerce · 0 → 1</span><span class="label">2023–24</span></span>
+            <span class="work-row__meta"><span class="label">E-commerce · 0 → 1</span><span class="label">2024</span></span>
             <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </a></li>
           <li><a class="work-row" href="/work/burju/" data-cover="/assets/img/cover-burju.webp">
             <span class="work-row__num">05</span>
             <img class="work-row__cover" src="/assets/img/cover-burju.webp" width="1600" height="1200" alt="" loading="lazy">
             <span class="work-row__name">Burju</span>
-            <span class="work-row__meta"><span class="label">E-commerce · Redesign</span><span class="label">2023–24</span></span>
+            <span class="work-row__meta"><span class="label">E-commerce · Redesign</span><span class="label">2023</span></span>
             <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </a></li>
         </ol>
@@ -130,5 +133,19 @@
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
   </svg>
+  <script>
+  /* a wrong address inside /uk/ gets the Ukrainian page */
+  if (location.pathname.startsWith('/uk/')) (() => {
+    const T = { '.skip-link': 'Перейти до вмісту', '.kicker': '404 — Сторінку не знайдено', '.display': 'Ця сторінка випала <span class="accent">з флоу</span>', '.lead': 'Посилання могло застаріти або містити помилку. Поверніться на головну чи відкрийте один із кейсів нижче.', '.collage .label': 'Сидіти. Чекати. Сторінку не знайдено.', '#cases-title': 'Краще відкрийте кейс', '.btn--header': 'Завантажити CV', '.hero .btn--secondary': 'Написати в Telegram' };
+    document.documentElement.lang = 'uk'; document.title = 'Сторінку не знайдено — Анна Сімашова';
+    for (const s in T) document.querySelector(s).innerHTML = T[s];
+    document.querySelector('.hero .btn--primary').lastChild.textContent = 'На головну';
+    document.querySelector('.logo').lastChild.textContent = 'Анна Сімашова';
+    ['Роботи', 'Досвід', 'Навички', 'Про мене', 'Контакти', 'Завантажити CV', 'Написати в Telegram'].forEach((t, i) => { document.querySelectorAll('.nav__list a')[i].textContent = t; });
+    document.querySelectorAll('.logo, .nav__list a[href^="/#"], .hero .btn--primary, .work-row').forEach((a) => a.setAttribute('href', '/uk' + a.getAttribute('href')));
+    const [en, ua] = document.querySelectorAll('.lang-switch__item'); en.classList.remove('is-active'); en.removeAttribute('aria-current'); ua.classList.add('is-active'); ua.setAttribute('aria-current', 'true');
+    const f = document.querySelectorAll('.site-footer p'); f[0].textContent = '© 2026 Анна Сімашова'; f[1].textContent = 'Дизайн і розробка — мої';
+  })();
+  </script>
 </body>
 </html>

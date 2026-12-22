@@ -293,7 +293,7 @@
     const items = [...pol.querySelectorAll('.polaroid')];
     const rots = [-5, 4, -3, 5, -4, 3];
     items.forEach((p, i) => { p.style.setProperty('--rot', rots[i % rots.length] + 'deg'); });
-    if (reduce) pol.classList.add('is-dropped', 'is-developed');
+    if (reduce) items.forEach((p) => p.classList.add('is-dropped', 'is-developed'));
     else {
       pol.classList.add('is-pre');
       const desktop = window.matchMedia('(min-width: 768px)').matches;
@@ -421,11 +421,19 @@
       if (on) { dlg.scrollLeft = (dlg.scrollWidth - dlg.clientWidth) * fx; dlg.scrollTop = (dlg.scrollHeight - dlg.clientHeight) * fy; }
     };
     document.querySelectorAll('.case-fig img').forEach(img => {
-      img.addEventListener('click', () => {
+      const open = () => {
         big.src = img.src; big.alt = img.alt; // the full desktop picture, not the small phone version
         dlg.showModal();
         if (phone.matches) { zoom(true, 0, 0); if (!big.complete) big.addEventListener('load', () => zoom(true, 0, 0), { once: true }); } else zoom(false);
-      });
+      };
+      img.addEventListener('click', open);
+      /* the same for the keyboard: a real button on every picture */
+      const f = img.closest('.case-fig__frame'); if (!f) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'fig-zoom';
+      b.setAttribute('aria-label', (document.documentElement.lang === 'uk' ? 'Збільшити: ' : 'Enlarge: ') + img.alt);
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5M4 20l6-6"/></svg>';
+      if (/\/work\/(nokee|spenfi)\//.test(location.pathname)) b.classList.add('fig-zoom--on');
+      b.addEventListener('click', open); f.appendChild(b);
     });
     dlg.addEventListener('click', e => {
       if (e.target === big && phone.matches) { const r = big.getBoundingClientRect(); return zoom(!dlg.classList.contains('is-zoom'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }
