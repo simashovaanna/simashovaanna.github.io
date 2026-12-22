@@ -1468,12 +1468,12 @@ button.btn { background-color: transparent; cursor: pointer; }
 
 /* phones with HTML captions replace captioned pictures on desktop */
 @media (min-width: 768px) {
-  html[lang="uk"] .ui-phones.only-m { display: block !important; margin: 0; padding: 24px; border: 1px solid var(--c-border); border-radius: 16px; background: linear-gradient(var(--c-grid) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, var(--c-grid) 1px, transparent 1px) 0 0 / 32px 32px, var(--c-page); }
-  html[lang="uk"] .ui-phones__label { margin: 0 0 20px; }
-  html[lang="uk"] .ui-phones__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; padding: 0; overflow: visible; }
-  html[lang="uk"] .ui-phone { width: auto; min-width: 0; max-width: 240px; justify-self: center; }
-  html[lang="uk"] .ui-phone img { width: 100%; height: auto; }
-  html[lang="uk"] .ui-phones__hint { display: none; }
+  html .ui-phones.only-m { display: block !important; margin: 0; padding: 24px; border: 1px solid var(--c-border); border-radius: 16px; background: linear-gradient(var(--c-grid) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, var(--c-grid) 1px, transparent 1px) 0 0 / 32px 32px, var(--c-page); }
+  html .ui-phones__label { margin: 0 0 20px; }
+  html .ui-phones__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; padding: 0; overflow: visible; }
+  html .ui-phone { width: auto; min-width: 0; max-width: 240px; justify-self: center; }
+  html .ui-phone img { width: 100%; height: auto; }
+  html .ui-phones__hint { display: none; }
 }
 
 @media (max-width: 1023px) and (min-width: 768px) { .dg-pers { grid-template-columns: 220px minmax(0, 1fr); } .dg-pers__g { grid-template-columns: 1fr; } }
@@ -1515,3 +1515,5 @@ html[lang="uk"] .sm__items li, html[lang="uk"] .sm__head { hyphens: auto; overfl
 }
 html[lang="uk"] .sm__head { font-size: 14px; hyphens: manual; }
 @media (min-width: 768px) and (max-width: 1000px) { .polaroids { zoom: .74; } }
+/* captions stay clear of the overlapping next photo */
+@media (min-width: 768px) { .polaroid:not(:last-child) p { padding-right: 34px; } .polaroid + .polaroid p { padding-left: 4px; } }
