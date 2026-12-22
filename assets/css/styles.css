@@ -1172,9 +1172,9 @@ button.btn { background-color: transparent; cursor: pointer; }
 .fx-v > .ui-more { align-self: stretch; }
 
 /* process cards: items sit closer together than the heading */
-.fx.proc-card { gap: 2px !important; }
-.proc-card > :first-child { margin-bottom: 14px; }
-.proc-card > .step { padding-top: 6px !important; padding-bottom: 6px !important; }
+.fx.proc-card { gap: 2px !important; padding: 32px 32px 27px !important; }
+.proc-card > :first-child { margin: 0 0 4px; line-height: 1.2; }
+.proc-card > .step { padding-top: 5px !important; padding-bottom: 5px !important; }
 
 @media (max-width: 767px) {
   .sm { padding: 20px; border-radius: 18px; }
@@ -1182,7 +1182,40 @@ button.btn { background-color: transparent; cursor: pointer; }
   .fd__aa--dm { font-size: 46px; }
   .fd__serif { font-size: 26px; margin-bottom: 26px; }
   .fd__sample--inter { font-size: 19px; }
-  .fx.proc-card { gap: 2px !important; }
+  .fx.proc-card { gap: 2px !important; padding: 24px 24px 19px !important; }
 }
 .sw2__hex--2 { font-size: 11px; }
 .sw2__hex--2 > span { white-space: nowrap; }
+
+/* Colors card fills the whole card (0cm: label above, swatches full width) */
+@media (min-width: 768px) {
+  .fd--fill .fd__row { flex: 1 1 0; align-items: stretch; }
+  .fd--fill .fd__row:last-child { padding-bottom: 0; }
+  .fd--fill .fd__sws { align-items: stretch; grid-auto-rows: minmax(0, 1fr); }
+  .fd--fill .sw2 { height: 100%; }
+  .fd--fill .sw2__chip { flex: 1 1 auto; height: auto; min-height: 40px; }
+  .fd--stack .fd__row { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 14px; }
+  .fd--stack .fd__rl { display: flex; align-items: baseline; gap: 12px; }
+  .fd--stack .fd__rl p { margin: 0; }
+}
+
+/* Sitemap on phones: numbered cards, plain rows instead of a sea of identical chips */
+@media (max-width: 767px) {
+  .sm { padding: 0; border: 0; background: none; border-radius: 0; display: flex; flex-direction: column; gap: 12px; }
+  .sm > .fd__lab { margin: 0 0 2px; }
+  .sm__grp, .sm > .fd__lab + .sm__grp { padding: 0; border: 1px solid var(--c-border); border-radius: 16px; background: #fff; overflow: hidden; }
+  .sm__gh { margin: 0; padding: 14px 16px; background: var(--c-ink); color: #fff; align-items: center; }
+  .sm__num { color: var(--c-accent-soft); }
+  .sm__name { color: #fff; font-size: 18px; }
+  .sm__cnt { color: rgba(255,255,255,.7); margin-left: auto; }
+  .sm__grp .sm__pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 6px 0; }
+  .sm__grp .sm__pills li { padding: 10px 16px; border: 0; border-radius: 0; background: none; font-size: 15px; border-bottom: 1px solid var(--c-page); }
+  .sm__acc > summary { padding: 14px 16px; }
+  .sm__acc[open] > summary { margin-bottom: 0; }
+  .sm__acc > summary .ui-more__chev { margin-left: 10px; }
+  .sm__acc > summary .sm__cnt { margin-left: auto; }
+  .sm > .sm__lab2 { margin: 10px 0 0; }
+  .sm > .sm__pills { padding: 16px; border-radius: 16px; background: var(--c-page); border: 1px solid var(--c-border); gap: 6px 12px; }
+  .sm > .sm__pills li { padding: 0; border: 0; background: none; border-radius: 0; font-size: 14px; color: var(--c-text-2); }
+  .sm > .sm__pills li:not(:last-child)::after { content: " ·"; }
+}
