@@ -1651,3 +1651,14 @@ html[lang="uk"] .sm__head { font-size: 14px; hyphens: manual; }
   .fd--11 .fd__row:nth-of-type(1) .sw2 { grid-column: span 5; min-width: 0; padding-inline: 5px; }
   .fd--11 .fd__row:nth-of-type(1) .sw2:nth-child(n+7) { grid-column: span 6; }
 }
+/* Tools on phones: one card, three rows, names as plain text instead of loose pills */
+@media (max-width: 767px) {
+  .tools { margin-top: 40px; gap: 12px; }
+  .tools__groups { gap: 0; padding: 4px 16px; background: #fff; border-radius: var(--radius-m); }
+  .tools__group { grid-template-columns: 108px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 14px 0; }
+  .tools__group + .tools__group { border-top: 1px solid var(--c-border); }
+  .tools__group dt.label { letter-spacing: .03em; }
+  .tools .pills { display: block; font: 500 15px/1.5 var(--f-sans); }
+  .tools .pills li { display: inline; padding: 0; background: none; border: 0; font: inherit; white-space: nowrap; }
+  .tools .pills li:not(:last-child)::after { content: ", "; white-space: normal; color: var(--c-text-2); }
+}
