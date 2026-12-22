@@ -1291,3 +1291,17 @@ button.btn { background-color: transparent; cursor: pointer; }
   .ufx__row--key .uf__item { flex-direction: row; }
   .ufx__rows { gap: 22px; }
 }
+/* CrateAway: compact mobile user flow, bolder Alta Caption specimen */
+.fd__alta { -webkit-text-stroke: 1.4px #304547; paint-order: stroke fill; }
+@media (max-width: 767px) {
+  .fd__alta { -webkit-text-stroke: 1.1px #304547; }
+  .ufx { padding: 18px; }
+  .ufx .uf__chain { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 4px; }
+  .ufx .uf__item { flex-direction: row; align-items: center; gap: 4px; }
+  .ufx .uf__arr { transform: none; margin: 0; width: 12px; height: 12px; }
+  .ufx .ufx__n { font-size: 13px; padding: 6px 11px; }
+  .ufx__rows { gap: 14px; }
+  .ufx__row { gap: 6px; }
+  .ufx > .fd__lab { margin-bottom: 14px; }
+  .ufx__row--key { margin-top: 0; padding-top: 14px; }
+}
