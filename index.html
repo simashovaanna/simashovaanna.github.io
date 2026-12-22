@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=1797937157">
-  <script defer src="/assets/js/main.js?v=1797936196"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=1797939594">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=1797939594">
+  <script defer src="/assets/js/main.js?v=1797939594"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,14 +52,13 @@
       <div class="blueprint" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__text reveal">
-          <p class="tag tag--accent"><span class="tag__dot" aria-hidden="true"></span>Open to full-time roles</p>
-          <p class="label">Product Designer / UX/UI Designer · Kyiv</p>
           <h1 class="display" data-scramble>I turn complex products into <span class="accent">clear, usable</span> interfaces</h1>
-          <p class="lead">4 years in Fintech, SaaS, Proptech, E-commerce and iGaming. I design flows, information architecture and design systems — from research to design QA.</p>
+          <p class="lead">Product Designer / UX/UI Designer in Kyiv. 4 years in Fintech, SaaS, Proptech, E-commerce and iGaming. I design flows, information architecture and design systems, from research to design QA.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/cv/Anna-Simashova-CV.pdf" download>Download CV</a>
             <a class="btn btn--secondary" href="https://t.me/simashova" target="_blank" rel="noopener" data-plane>Message on Telegram</a>
           </div>
+          <p class="hero__open">Open to full-time roles</p>
         </div>
         <div class="fig-cursor" aria-hidden="true" data-fig-cursor><svg viewBox="0 0 16 20" width="22" height="27"><path d="M1 1l13 7-6 2-3 7z" fill="#2E6DB9" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="fig-cursor__name">Anna</span></div>
         <div class="fig-select" aria-hidden="true" data-fig-select><span class="fig-select__size"></span></div>
@@ -76,56 +75,43 @@
     <!-- Work -->
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="kicker">01 — Work</p>
-            <h2 class="h2" id="work-title">Selected work</h2>
-          </div>
-          <p class="label">2023 — 2026 (5)</p>
-        </div>
-
-        <div class="nda-strip">
-          <span class="label label--on-dark">2024 — 2026</span>
-          <p>Under NDA in iGaming: core flows, gamification, multi-brand design systems.</p>
-          <a class="link link--on-dark" href="https://t.me/simashova" target="_blank" rel="noopener" data-plane>Message on Telegram<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-        </div>
-
-        <ol class="work-list" data-work-list>
-          <li><a class="work-row" href="/work/nokee/" data-cover="/assets/img/cover-nokee.webp">
-            <span class="work-row__num">01</span>
-            <img class="work-row__cover" src="/assets/img/cover-nokee.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="work-row__name">Nokee</span>
-            <span class="work-row__meta"><span class="label">Proptech · SaaS · Web app</span><span class="label">2024</span></span>
-            <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        <div class="section-head"><h2 class="h2" id="work-title">Selected work</h2></div>
+        <ol class="work-grid">
+          <li class="work-item"><a class="work-card" href="/work/nokee/" style="--p:var(--p-nokee)">
+            <span class="work-card__stage"><img src="/assets/img/shot-nokee.webp" width="1156" height="738" alt="" loading="lazy" decoding="async"></span>
+            <span class="work-card__name">Nokee</span>
+            <span class="work-card__meta">Proptech, SaaS, web app<span class="work-card__sep">, </span><br>2024</span>
+            <span class="work-card__text">Rental management for owners and the people who keep their homes guest-ready</span>
           </a></li>
-          <li><a class="work-row" href="/work/spenfi/" data-cover="/assets/img/cover-spenfi.webp">
-            <span class="work-row__num">02</span>
-            <img class="work-row__cover" src="/assets/img/cover-spenfi.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="work-row__name">Spenfi</span>
-            <span class="work-row__meta"><span class="label">Fintech · SaaS · Web + Mobile</span><span class="label">2023–24</span></span>
-            <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <li class="work-item"><a class="work-card" href="/work/spenfi/" style="--p:var(--p-spenfi)">
+            <span class="work-card__stage"><img src="/assets/img/shot-spenfi.webp" width="1348" height="722" alt="" loading="lazy" decoding="async"></span>
+            <span class="work-card__name">Spenfi</span>
+            <span class="work-card__meta">Fintech, SaaS, web and mobile<span class="work-card__sep">, </span><br>2023–24</span>
+            <span class="work-card__text">Spend management for companies of 50 to 100</span>
           </a></li>
-          <li><a class="work-row" href="/work/0cm/" data-cover="/assets/img/cover-0cm.webp">
-            <span class="work-row__num">03</span>
-            <img class="work-row__cover" src="/assets/img/cover-0cm.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="work-row__name">0cm</span>
-            <span class="work-row__meta"><span class="label">E-commerce · Redesign</span><span class="label">2023–24</span></span>
-            <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <li class="work-item"><a class="work-card" href="/work/0cm/" style="--p:var(--p-0cm)">
+            <span class="work-card__stage"><img src="/assets/img/shot-0cm.webp" width="1156" height="738" alt="" loading="lazy" decoding="async"></span>
+            <span class="work-card__name">0cm</span>
+            <span class="work-card__meta">E-commerce, redesign<span class="work-card__sep">, </span><br>2023–24</span>
+            <span class="work-card__text">E-commerce redesign for a multi-brand family store</span>
           </a></li>
-          <li><a class="work-row" href="/work/crateaway/" data-cover="/assets/img/cover-crateaway.webp">
-            <span class="work-row__num">04</span>
-            <img class="work-row__cover" src="/assets/img/cover-crateaway.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="work-row__name">CrateAway</span>
-            <span class="work-row__meta"><span class="label">E-commerce · 0 → 1</span><span class="label">2023–24</span></span>
-            <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <li class="work-item"><a class="work-card" href="/work/crateaway/" style="--p:var(--p-crateaway)">
+            <span class="work-card__stage"><img src="/assets/img/shot-crateaway.webp" width="1156" height="650" alt="" loading="lazy" decoding="async"></span>
+            <span class="work-card__name">CrateAway</span>
+            <span class="work-card__meta">E-commerce, from scratch<span class="work-card__sep">, </span><br>2023–24</span>
+            <span class="work-card__text">A launch website for the first smart pet crate</span>
           </a></li>
-          <li><a class="work-row" href="/work/burju/" data-cover="/assets/img/cover-burju.webp">
-            <span class="work-row__num">05</span>
-            <img class="work-row__cover" src="/assets/img/cover-burju.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="work-row__name">Burju</span>
-            <span class="work-row__meta"><span class="label">E-commerce · Redesign</span><span class="label">2023–24</span></span>
-            <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <li class="work-item"><a class="work-card" href="/work/burju/" style="--p:var(--p-burju)">
+            <span class="work-card__stage"><img src="/assets/img/shot-burju.webp?v=2" width="1156" height="588" alt="" loading="lazy" decoding="async"></span>
+            <span class="work-card__name">Burju</span>
+            <span class="work-card__meta">E-commerce, redesign<span class="work-card__sep">, </span><br>2023–24</span>
+            <span class="work-card__text">A redesign for dance heels you can wear every day</span>
           </a></li>
+          <li class="work-item work-item--nda">
+            <span class="work-card__name">Under NDA</span>
+            <span class="work-card__text">Core flows, gamification and multi-brand design systems in iGaming, 2024–26</span>
+            <a class="link link--on-dark" href="https://t.me/simashova" target="_blank" rel="noopener" data-plane>Message on Telegram<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </li>
         </ol>
         
       </div>
@@ -135,20 +121,14 @@
     <section class="section section--surface" id="experience" aria-labelledby="exp-title">
       <div class="container exp">
         <div class="exp__intro">
-          <p class="kicker">02 — Experience</p>
           <h2 class="h2" id="exp-title">Where I worked</h2>
-          <p class="small muted">Product teams, a startup and an agency. Most recent first — tap a company to see details.</p>
-          <dl class="stats">
-            <div class="stat"><dt class="stat__num">4+</dt><dd>years in product and UX/UI design</dd></div>
-            <div class="stat"><dt class="stat__num">5</dt><dd>industries: Fintech, SaaS, Proptech, E-commerce, iGaming</dd></div>
-          </dl>
+          <p class="small muted">Product teams, a startup and an agency. Most recent first. Tap a company to see details.</p>
           <a class="link" href="/cv/Anna-Simashova-CV.pdf" download>Download full CV<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
 
         <ol class="timeline">
           <li class="job is-open">
             <button class="job__head" type="button" aria-expanded="true">
-              <span class="job__num">01</span>
               <span class="job__title">iGaming company (NDA)</span>
               <svg class="icon job__icon" aria-hidden="true"><use href="#i-minus"/></svg>
             </button>
@@ -163,16 +143,14 @@
                 <li>Handoff, specs and design QA of every build</li>
               </ul>
             </div>
-            <ul class="chips"><li class="chip">iGaming</li><li class="chip">Gamification</li><li class="chip">Design systems</li></ul>
           </li>
 
           <li class="job is-open">
             <button class="job__head" type="button" aria-expanded="true">
-              <span class="job__num">02</span>
               <span class="job__title">Spenfi</span>
               <svg class="icon job__icon" aria-hidden="true"><use href="#i-minus"/></svg>
             </button>
-            <p class="label">Product Designer · 2023 — 2024 · full-time, remote</p>
+            <p class="label">Product Designer · 2023–2024 · full-time, remote</p>
             <p class="job__ctx">Spend-management SaaS for companies of 50–100 people.</p>
             <div class="job__body">
               <ul class="dash-list">
@@ -182,7 +160,6 @@
                 <li>Nokee MVP: owner and provider workspaces, design system from scratch</li>
               </ul>
             </div>
-            <ul class="chips"><li class="chip">Fintech</li><li class="chip">SaaS</li><li class="chip">Proptech</li></ul>
             <p class="job__links">
               <a class="link link--accent" href="/work/spenfi/">Spenfi case<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               <a class="link link--accent" href="/work/nokee/">Nokee case<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -191,11 +168,10 @@
 
           <li class="job">
             <button class="job__head" type="button" aria-expanded="false">
-              <span class="job__num">03</span>
               <span class="job__title">Reach Realm</span>
               <svg class="icon job__icon" aria-hidden="true"><use href="#i-plus"/></svg>
             </button>
-            <p class="label">UX/UI Designer · 2023 — 2024 · part-time</p>
+            <p class="label">UX/UI Designer · 2023–2024 · part-time</p>
             <p class="job__ctx">E-commerce agency. The only designer on three client stores, from brief to front-end QA.</p>
             <div class="job__body" hidden>
               <ul class="dash-list">
@@ -204,7 +180,6 @@
                 <li>Research, IA, UI kits, prototypes and mobile adaptive</li>
               </ul>
             </div>
-            <ul class="chips"><li class="chip">E-commerce</li></ul>
             <p class="job__links">
               <a class="link link--accent" href="/work/0cm/">0cm case<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               <a class="link link--accent" href="/work/crateaway/">CrateAway case<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -214,7 +189,6 @@
 
           <li class="job">
             <button class="job__head" type="button" aria-expanded="false">
-              <span class="job__num">04</span>
               <span class="job__title">DigitalMindsUA</span>
               <svg class="icon job__icon" aria-hidden="true"><use href="#i-plus"/></svg>
             </button>
@@ -226,16 +200,14 @@
                 <li>Design system on Material Design</li>
               </ul>
             </div>
-            <ul class="chips"><li class="chip">Pettech</li></ul>
           </li>
 
           <li class="job">
             <button class="job__head" type="button" aria-expanded="false">
-              <span class="job__num">05</span>
               <span class="job__title">Freelance</span>
               <svg class="icon job__icon" aria-hidden="true"><use href="#i-plus"/></svg>
             </button>
-            <p class="label">UX/UI Designer · 2022 — 2024</p>
+            <p class="label">UX/UI Designer · 2022–2024</p>
             <p class="job__ctx">Websites, UX audits and brand identities.</p>
             <div class="job__body" hidden>
               <ul class="dash-list">
@@ -243,7 +215,6 @@
                 <li>UX audits, brand books and logos</li>
               </ul>
             </div>
-            <ul class="chips"><li class="chip">Web</li><li class="chip">Branding</li></ul>
           </li>
         </ol>
       </div>
@@ -254,7 +225,6 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="kicker">03 — Skills</p>
             <h2 class="h2" id="skills-title">What I do</h2>
           </div>
           <p class="small muted">Each card shows a piece of my real work.</p>
@@ -321,10 +291,10 @@
               <div class="demo__bar"><span class="label label--accent">Advent calendar</span><span class="label"><span data-cal-count>Day 0</span> of 12</span></div>
               <div class="cal2__progress" aria-hidden="true"><i data-cal-progress></i></div>
               <ol class="cal2" aria-label="Advent calendar demo. The star day can be clicked.">
-                <li class="cal2__day" data-prize="🎁"><span>1</span></li>
-                <li class="cal2__day" data-prize="🪙"><span>2</span></li>
-                <li class="cal2__day" data-prize="🎡"><span>3</span></li>
-                <li class="cal2__day" data-prize="🎁"><span>4</span></li>
+                <li class="cal2__day" data-prize="gift"><span>1</span></li>
+                <li class="cal2__day" data-prize="coin"><span>2</span></li>
+                <li class="cal2__day" data-prize="wheel"><span>3</span></li>
+                <li class="cal2__day" data-prize="gift"><span>4</span></li>
                 <li class="cal2__day cal2__day--star"><button type="button" class="cal2__star" aria-label="Open today’s prize">★</button></li>
                 <li class="cal2__day is-locked"><span>6</span></li>
                 <li class="cal2__day is-locked"><span>7</span></li>
@@ -357,7 +327,7 @@
                   <span class="qa__diff">2px off</span>
                 </div>
                 <ul class="qa__checks label">
-                  <li>✓ spacing</li><li>✓ states</li><li>✓ a11y</li>
+                  <li>spacing</li><li>states</li><li>a11y</li>
                 </ul>
               </div>
             </div>
@@ -369,6 +339,7 @@
           </article>
         </div>
 
+        <div class="toolbox">
         <div class="tools">
           <p class="label">Tools</p>
           <dl class="tools__groups">
@@ -388,20 +359,20 @@
             <li><span class="label label--accent">2022</span><span>Fundamentals of Graphic Design — Coursera</span></li>
           </ul>
         </div>
+        </div>
       </div>
     </section>
 
     <!-- About -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <p class="kicker">04 — About me</p>
         <h2 class="h2" id="about-title">From engineering to product design</h2>
 
         <ol class="path" data-path>
-          <li><span class="path__dot"></span><span class="label">01</span><span class="path__role">Mechanical engineer</span></li>
-          <li><span class="path__dot"></span><span class="label">02</span><span class="path__role">Graphic designer</span></li>
-          <li><span class="path__dot"></span><span class="label">03</span><span class="path__role">UX/UI designer</span></li>
-          <li class="is-current"><span class="path__dot"><svg class="path__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L12 15.8l-5.9 3.7 1.7-6.7L2.5 8.4l6.9-.5z"/></svg><span class="path__sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="label">04</span><span class="path__role">Product designer</span></li>
+          <li><span class="path__dot"></span><span class="path__role">Mechanical engineer</span></li>
+          <li><span class="path__dot"></span><span class="path__role">Graphic designer</span></li>
+          <li><span class="path__dot"></span><span class="path__role">UX/UI designer</span></li>
+          <li class="is-current"><span class="path__dot"><svg class="path__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L12 15.8l-5.9 3.7 1.7-6.7L2.5 8.4l6.9-.5z"/></svg><span class="path__sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="path__role">Product designer</span></li>
         </ol>
         <p class="lead about__text">Engineering taught me to think in systems and constraints. Now I use the same mindset to design complex products that people find simple.</p>
 
@@ -447,7 +418,6 @@
     <!-- Contact -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__inner">
-        <p class="kicker kicker--on-dark">05 — Contact</p>
         <h2 class="contact__title" id="contact-title">Let’s work together</h2>
         <p class="lead contact__sub">Open to full-time Product / UX/UI Designer roles · Kyiv, remote or hybrid</p>
         <div class="btn-row btn-row--center">

@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=1797937157">
-  <script defer src="/assets/js/main.js?v=1797936196"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=1797939594">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=1797939594">
+  <script defer src="/assets/js/main.js?v=1797939594"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до змісту</a>
@@ -52,14 +52,13 @@
       <div class="blueprint" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__text reveal">
-          <p class="tag tag--accent"><span class="tag__dot" aria-hidden="true"></span>Відкрита до пропозицій · повна зайнятість</p>
-          <p class="label">Product Designer / UX/UI Designer · Київ</p>
           <h1 class="display" data-scramble>Перетворюю складні продукти на <span class="accent">зрозумілі та зручні</span> інтерфейси</h1>
-          <p class="lead">4 роки у Fintech, SaaS, Proptech, E-commerce та iGaming. Проєктую флоу, інформаційну архітектуру й дизайн-системи — від дослідження до дизайн-QA.</p>
+          <p class="lead">Product Designer / UX/UI Designer у Києві. 4 роки у Fintech, SaaS, Proptech, E-commerce та iGaming. Проєктую флоу, інформаційну архітектуру й дизайн-системи: від дослідження до дизайн-QA.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/cv/Anna-Simashova-CV.pdf" download>Завантажити CV</a>
             <a class="btn btn--secondary" href="https://t.me/simashova" target="_blank" rel="noopener" data-plane>Написати в Telegram</a>
           </div>
+          <p class="hero__open">Відкрита до пропозицій на повну зайнятість</p>
         </div>
         <div class="fig-cursor" aria-hidden="true" data-fig-cursor><svg viewBox="0 0 16 20" width="22" height="27"><path d="M1 1l13 7-6 2-3 7z" fill="#2E6DB9" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="fig-cursor__name">Анна</span></div>
         <div class="fig-select" aria-hidden="true" data-fig-select><span class="fig-select__size"></span></div>
@@ -76,56 +75,43 @@
     <!-- Work -->
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="kicker">01 — Роботи</p>
-            <h2 class="h2" id="work-title">Вибрані роботи</h2>
-          </div>
-          <p class="label">2023–2026 (5)</p>
-        </div>
-
-        <div class="nda-strip">
-          <span class="label label--on-dark">2024–2026</span>
-          <p>Під NDA в iGaming: ключові флоу, гейміфікація, мультибрендові дизайн-системи.</p>
-          <a class="link link--on-dark" href="https://t.me/simashova" target="_blank" rel="noopener" data-plane>Написати в Telegram<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-        </div>
-
-        <ol class="work-list" data-work-list>
-          <li><a class="work-row" href="/uk/work/nokee/" data-cover="/assets/img/cover-nokee.webp">
-            <span class="work-row__num">01</span>
-            <img class="work-row__cover" src="/assets/img/cover-nokee.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="work-row__name">Nokee</span>
-            <span class="work-row__meta"><span class="label">Proptech · SaaS · Web app</span><span class="label">2024</span></span>
-            <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        <div class="section-head"><h2 class="h2" id="work-title">Вибрані роботи</h2></div>
+        <ol class="work-grid">
+          <li class="work-item"><a class="work-card" href="/uk/work/nokee/" style="--p:var(--p-nokee)">
+            <span class="work-card__stage"><img src="/assets/img/shot-nokee.webp" width="1156" height="738" alt="" loading="lazy" decoding="async"></span>
+            <span class="work-card__name">Nokee</span>
+            <span class="work-card__meta">Proptech, SaaS, вебзастосунок<span class="work-card__sep">, </span><br>2024</span>
+            <span class="work-card__text">Управління орендою для власників і тих, хто готує їхнє житло до приїзду гостей</span>
           </a></li>
-          <li><a class="work-row" href="/uk/work/spenfi/" data-cover="/assets/img/cover-spenfi.webp">
-            <span class="work-row__num">02</span>
-            <img class="work-row__cover" src="/assets/img/cover-spenfi.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="work-row__name">Spenfi</span>
-            <span class="work-row__meta"><span class="label">Fintech · SaaS · Web + Mobile</span><span class="label">2023–24</span></span>
-            <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <li class="work-item"><a class="work-card" href="/uk/work/spenfi/" style="--p:var(--p-spenfi)">
+            <span class="work-card__stage"><img src="/assets/img/shot-spenfi.webp" width="1348" height="722" alt="" loading="lazy" decoding="async"></span>
+            <span class="work-card__name">Spenfi</span>
+            <span class="work-card__meta">Fintech, SaaS, веб і мобільний застосунок<span class="work-card__sep">, </span><br>2023–24</span>
+            <span class="work-card__text">Управління витратами для компаній на 50–100 людей</span>
           </a></li>
-          <li><a class="work-row" href="/uk/work/0cm/" data-cover="/assets/img/cover-0cm.webp">
-            <span class="work-row__num">03</span>
-            <img class="work-row__cover" src="/assets/img/cover-0cm.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="work-row__name">0cm</span>
-            <span class="work-row__meta"><span class="label">E-commerce · Redesign</span><span class="label">2023–24</span></span>
-            <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <li class="work-item"><a class="work-card" href="/uk/work/0cm/" style="--p:var(--p-0cm)">
+            <span class="work-card__stage"><img src="/assets/img/shot-0cm.webp" width="1156" height="738" alt="" loading="lazy" decoding="async"></span>
+            <span class="work-card__name">0cm</span>
+            <span class="work-card__meta">E-commerce, редизайн<span class="work-card__sep">, </span><br>2023–24</span>
+            <span class="work-card__text">Редизайн мультибрендового інтернет-магазину для всієї родини</span>
           </a></li>
-          <li><a class="work-row" href="/uk/work/crateaway/" data-cover="/assets/img/cover-crateaway.webp">
-            <span class="work-row__num">04</span>
-            <img class="work-row__cover" src="/assets/img/cover-crateaway.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="work-row__name">CrateAway</span>
-            <span class="work-row__meta"><span class="label">E-commerce · 0 → 1</span><span class="label">2023–24</span></span>
-            <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <li class="work-item"><a class="work-card" href="/uk/work/crateaway/" style="--p:var(--p-crateaway)">
+            <span class="work-card__stage"><img src="/assets/img/shot-crateaway.webp" width="1156" height="650" alt="" loading="lazy" decoding="async"></span>
+            <span class="work-card__name">CrateAway</span>
+            <span class="work-card__meta">E-commerce, з нуля<span class="work-card__sep">, </span><br>2023–24</span>
+            <span class="work-card__text">Сайт для запуску першої розумної клітки для домашніх тварин</span>
           </a></li>
-          <li><a class="work-row" href="/uk/work/burju/" data-cover="/assets/img/cover-burju.webp">
-            <span class="work-row__num">05</span>
-            <img class="work-row__cover" src="/assets/img/cover-burju.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="work-row__name">Burju</span>
-            <span class="work-row__meta"><span class="label">E-commerce · Redesign</span><span class="label">2023–24</span></span>
-            <svg class="icon work-row__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <li class="work-item"><a class="work-card" href="/uk/work/burju/" style="--p:var(--p-burju)">
+            <span class="work-card__stage"><img src="/assets/img/shot-burju.webp?v=2" width="1156" height="588" alt="" loading="lazy" decoding="async"></span>
+            <span class="work-card__name">Burju</span>
+            <span class="work-card__meta">E-commerce, редизайн<span class="work-card__sep">, </span><br>2023–24</span>
+            <span class="work-card__text">Редизайн магазину танцювального взуття на кожен день</span>
           </a></li>
+          <li class="work-item work-item--nda">
+            <span class="work-card__name">Під NDA</span>
+            <span class="work-card__text">Ключові флоу, гейміфікація та мультибрендові дизайн-системи в iGaming, 2024–26</span>
+            <a class="link link--on-dark" href="https://t.me/simashova" target="_blank" rel="noopener" data-plane>Написати в Telegram<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </li>
         </ol>
         
       </div>
@@ -135,20 +121,14 @@
     <section class="section section--surface" id="experience" aria-labelledby="exp-title">
       <div class="container exp">
         <div class="exp__intro">
-          <p class="kicker">02 — Досвід</p>
           <h2 class="h2" id="exp-title">Де я працювала</h2>
           <p class="small muted">Продуктові команди, стартап і агенція. Спочатку — найновіше. Натисніть на компанію, щоб побачити деталі.</p>
-          <dl class="stats">
-            <div class="stat"><dt class="stat__num">4+</dt><dd>роки в продуктовому та UX/UI-дизайні</dd></div>
-            <div class="stat"><dt class="stat__num">5</dt><dd>галузей: Fintech, SaaS, Proptech, E-commerce, iGaming</dd></div>
-          </dl>
           <a class="link" href="/cv/Anna-Simashova-CV.pdf" download>Завантажити повне CV<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
 
         <ol class="timeline">
           <li class="job is-open">
             <button class="job__head" type="button" aria-expanded="true">
-              <span class="job__num">01</span>
               <span class="job__title">iGaming-компанія (NDA)</span>
               <svg class="icon job__icon" aria-hidden="true"><use href="#i-minus"/></svg>
             </button>
@@ -163,12 +143,10 @@
                 <li>Handoff, специфікації та дизайн-QA кожної збірки</li>
               </ul>
             </div>
-            <ul class="chips"><li class="chip">iGaming</li><li class="chip">Гейміфікація</li><li class="chip">Дизайн-системи</li></ul>
           </li>
 
           <li class="job is-open">
             <button class="job__head" type="button" aria-expanded="true">
-              <span class="job__num">02</span>
               <span class="job__title">Spenfi</span>
               <svg class="icon job__icon" aria-hidden="true"><use href="#i-minus"/></svg>
             </button>
@@ -182,7 +160,6 @@
                 <li>MVP Nokee: робочі простори власника й виконавця, дизайн-система з нуля</li>
               </ul>
             </div>
-            <ul class="chips"><li class="chip">Fintech</li><li class="chip">SaaS</li><li class="chip">Proptech</li></ul>
             <p class="job__links">
               <a class="link link--accent" href="/uk/work/spenfi/">Кейс Spenfi<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               <a class="link link--accent" href="/uk/work/nokee/">Кейс Nokee<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -191,7 +168,6 @@
 
           <li class="job">
             <button class="job__head" type="button" aria-expanded="false">
-              <span class="job__num">03</span>
               <span class="job__title">Reach Realm</span>
               <svg class="icon job__icon" aria-hidden="true"><use href="#i-plus"/></svg>
             </button>
@@ -204,7 +180,6 @@
                 <li>Дослідження, IA, UI-кіти, прототипи та мобільна адаптація</li>
               </ul>
             </div>
-            <ul class="chips"><li class="chip">E-commerce</li></ul>
             <p class="job__links">
               <a class="link link--accent" href="/uk/work/0cm/">Кейс 0cm<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               <a class="link link--accent" href="/uk/work/crateaway/">Кейс CrateAway<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -214,7 +189,6 @@
 
           <li class="job">
             <button class="job__head" type="button" aria-expanded="false">
-              <span class="job__num">04</span>
               <span class="job__title">DigitalMindsUA</span>
               <svg class="icon job__icon" aria-hidden="true"><use href="#i-plus"/></svg>
             </button>
@@ -226,12 +200,10 @@
                 <li>Дизайн-система на основі Material Design</li>
               </ul>
             </div>
-            <ul class="chips"><li class="chip">Pettech</li></ul>
           </li>
 
           <li class="job">
             <button class="job__head" type="button" aria-expanded="false">
-              <span class="job__num">05</span>
               <span class="job__title">Фриланс</span>
               <svg class="icon job__icon" aria-hidden="true"><use href="#i-plus"/></svg>
             </button>
@@ -243,7 +215,6 @@
                 <li>UX-аудити, брендбуки й логотипи</li>
               </ul>
             </div>
-            <ul class="chips"><li class="chip">Веб</li><li class="chip">Брендинг</li></ul>
           </li>
         </ol>
       </div>
@@ -254,7 +225,6 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="kicker">03 — Навички</p>
             <h2 class="h2" id="skills-title">Що я роблю</h2>
           </div>
           <p class="small muted">Кожна картка — частинка моєї реальної роботи.</p>
@@ -321,10 +291,10 @@
               <div class="demo__bar"><span class="label label--accent">Адвент-календар</span><span class="label"><span data-cal-count>День 0</span> з 12</span></div>
               <div class="cal2__progress" aria-hidden="true"><i data-cal-progress></i></div>
               <ol class="cal2" aria-label="Демо адвент-календаря. День із зіркою можна натиснути.">
-                <li class="cal2__day" data-prize="🎁"><span>1</span></li>
-                <li class="cal2__day" data-prize="🪙"><span>2</span></li>
-                <li class="cal2__day" data-prize="🎡"><span>3</span></li>
-                <li class="cal2__day" data-prize="🎁"><span>4</span></li>
+                <li class="cal2__day" data-prize="gift"><span>1</span></li>
+                <li class="cal2__day" data-prize="coin"><span>2</span></li>
+                <li class="cal2__day" data-prize="wheel"><span>3</span></li>
+                <li class="cal2__day" data-prize="gift"><span>4</span></li>
                 <li class="cal2__day cal2__day--star"><button type="button" class="cal2__star" aria-label="Відкрити сьогоднішній приз">★</button></li>
                 <li class="cal2__day is-locked"><span>6</span></li>
                 <li class="cal2__day is-locked"><span>7</span></li>
@@ -357,7 +327,7 @@
                   <span class="qa__diff">зсув 2 px</span>
                 </div>
                 <ul class="qa__checks label">
-                  <li>✓ відступи</li><li>✓ стани</li><li>✓ a11y</li>
+                  <li>відступи</li><li>стани</li><li>a11y</li>
                 </ul>
               </div>
             </div>
@@ -369,6 +339,7 @@
           </article>
         </div>
 
+        <div class="toolbox">
         <div class="tools">
           <p class="label">Інструменти</p>
           <dl class="tools__groups">
@@ -388,20 +359,20 @@
             <li><span class="label label--accent">2022</span><span>Fundamentals of Graphic Design — Coursera</span></li>
           </ul>
         </div>
+        </div>
       </div>
     </section>
 
     <!-- About -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <p class="kicker">04 — Про мене</p>
         <h2 class="h2" id="about-title">Від інженерії до продуктового дизайну</h2>
 
         <ol class="path" data-path>
-          <li><span class="path__dot"></span><span class="label">01</span><span class="path__role">Інженерка-механік</span></li>
-          <li><span class="path__dot"></span><span class="label">02</span><span class="path__role">Графічна дизайнерка</span></li>
-          <li><span class="path__dot"></span><span class="label">03</span><span class="path__role">UX/UI-дизайнерка</span></li>
-          <li class="is-current"><span class="path__dot"><svg class="path__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L12 15.8l-5.9 3.7 1.7-6.7L2.5 8.4l6.9-.5z"/></svg><span class="path__sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="label">04</span><span class="path__role">Продуктова дизайнерка</span></li>
+          <li><span class="path__dot"></span><span class="path__role">Інженерка-механік</span></li>
+          <li><span class="path__dot"></span><span class="path__role">Графічна дизайнерка</span></li>
+          <li><span class="path__dot"></span><span class="path__role">UX/UI-дизайнерка</span></li>
+          <li class="is-current"><span class="path__dot"><svg class="path__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L12 15.8l-5.9 3.7 1.7-6.7L2.5 8.4l6.9-.5z"/></svg><span class="path__sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="path__role">Продуктова дизайнерка</span></li>
         </ol>
         <p class="lead about__text">Інженерія навчила мене мислити системами та обмеженнями. Тепер із тим самим підходом я проєктую складні продукти, якими людям легко користуватися.</p>
 
@@ -447,7 +418,6 @@
     <!-- Contact -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__inner">
-        <p class="kicker kicker--on-dark">05 — Контакти</p>
         <h2 class="contact__title" id="contact-title">Попрацюймо разом</h2>
         <p class="lead contact__sub">Відкрита до пропозицій на посаду Product / UX/UI Designer · повна зайнятість · Київ, віддалено або гібридно</p>
         <div class="btn-row btn-row--center">
