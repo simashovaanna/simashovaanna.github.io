@@ -40,6 +40,24 @@
     });
   });
 
+  // Work: the drawing sheet on the right follows the row under the pointer or the keyboard
+  const list = document.querySelector('[data-work-list]'), sheet = document.querySelector('[data-sheet]');
+  if (list && sheet) {
+    const rows = [...list.querySelectorAll('.work-row')], pics = [...sheet.querySelectorAll('img')];
+    const show = (row) => {
+      const next = pics.find((p) => p.dataset.for === row.getAttribute('href')), cur = pics.find((p) => p.classList.contains('is-on'));
+      if (!next || next === cur) return;
+      pics.forEach((p) => p.classList.toggle('was-on', p === cur));
+      cur.classList.remove('is-on'); next.loading = 'eager'; next.classList.add('is-on');
+      const [type, year] = row.querySelectorAll('.work-row__meta .label');
+      sheet.querySelector('[data-sheet-type]').textContent = type.textContent; sheet.querySelector('[data-sheet-year]').textContent = year.textContent;
+      sheet.setAttribute('href', row.getAttribute('href'));
+      rows.forEach((r) => r.classList.toggle('is-current', r === row));
+    };
+    rows[0].classList.add('is-current');
+    rows.forEach((r) => { r.addEventListener('mouseenter', () => show(r)); r.addEventListener('focus', () => show(r)); });
+  }
+
   // Living portrait: slight tilt toward the cursor
   const portrait = document.querySelector('[data-portrait]');
   if (portrait && fine && !reduce) {
@@ -145,7 +163,7 @@
     let userHere = false;
         const show = (r) => { sel.style.left = r.x - 4 + 'px'; sel.style.top = r.y - 2 + 'px'; sel.style.width = r.w + 8 + 'px'; sel.style.height = r.h + 4 + 'px'; sel.querySelector('span').textContent = Math.round(r.w) + ' × ' + Math.round(r.h); sel.classList.add('is-on'); };
     (async () => {
-      await sleep(500);
+      await document.fonts.ready; await sleep(1400); // measure the headline only when it has landed
       let first = true;
       while (true) {
         if (document.hidden || userHere || window.scrollY > 600) { await sleep(1000); continue; }
@@ -396,14 +414,23 @@
 
   const dlg = document.querySelector('[data-lightbox]');
   if (dlg && dlg.showModal) {
-    const big = dlg.querySelector('img');
+    const big = dlg.querySelector('img'), phone = matchMedia('(max-width: 767px)');
+    /* On a phone the picture opens enlarged and can be dragged around; a tap switches between "whole" and "enlarged" */
+    const zoom = (on, fx = .5, fy = .3) => {
+      dlg.classList.toggle('is-zoom', on);
+      if (on) { dlg.scrollLeft = (dlg.scrollWidth - dlg.clientWidth) * fx; dlg.scrollTop = (dlg.scrollHeight - dlg.clientHeight) * fy; }
+    };
     document.querySelectorAll('.case-fig img').forEach(img => {
       img.addEventListener('click', () => {
-        big.src = img.currentSrc || img.src; big.alt = img.alt;
+        big.src = img.src; big.alt = img.alt; // the full desktop picture, not the small phone version
         dlg.showModal();
+        if (phone.matches) { zoom(true, 0, 0); if (!big.complete) big.addEventListener('load', () => zoom(true, 0, 0), { once: true }); } else zoom(false);
       });
     });
-    dlg.addEventListener('click', e => { if (e.target === dlg || e.target === big || e.target.closest('[data-lightbox-close]')) dlg.close(); });
+    dlg.addEventListener('click', e => {
+      if (e.target === big && phone.matches) { const r = big.getBoundingClientRect(); return zoom(!dlg.classList.contains('is-zoom'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }
+      if (e.target === dlg || e.target === big || e.target.closest('[data-lightbox-close]')) dlg.close();
+    });
   }
 })();
 

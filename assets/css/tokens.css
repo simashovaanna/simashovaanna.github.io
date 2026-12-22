@@ -1,7 +1,5 @@
 /* Design tokens — from Figma "Portfolio site" / Design system */
 :root {
-  /* Each project brings its own brand colour */
-  --p-nokee: #396F73; --p-spenfi: #898AE8; --p-0cm: #D3C0AA; --p-crateaway: #B9C6AD; --p-burju: #5E0228;
   /* Color */
   --c-page: #F4F6F9;
   --c-surface: #FFFFFF;
@@ -20,14 +18,14 @@
   --f-sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --t-display: 700 76px/1.02 var(--f-sans);
-  --t-h2: 700 52px/1.08 var(--f-sans);
+  --t-display: 700 64px/1.08 var(--f-sans);
+  --t-h2: 700 40px/1.15 var(--f-sans);
   --t-h3: 600 28px/1.2 var(--f-sans);
   --t-h4: 600 20px/1.3 var(--f-sans);
   --t-lead: 400 20px/1.5 var(--f-sans);
   --t-body: 400 17px/1.5 var(--f-sans);
   --t-small: 400 15px/1.5 var(--f-sans);
-  --t-label: 500 14px/1.35 var(--f-sans);
+  --t-label: 500 12px/1.3 var(--f-mono);
   --t-caption: 400 13px/1.4 var(--f-sans);
 
   /* Space — 8 px step */
@@ -53,8 +51,8 @@
 @media (max-width: 767px) {
   :root {
     --gutter: 20px;
-    --t-display: 700 42px/1.06 var(--f-sans);
-    --t-h2: 700 34px/1.1 var(--f-sans);
+    --t-display: 700 34px/1.15 var(--f-sans);
+    --t-h2: 700 28px/1.15 var(--f-sans);
     --t-h3: 600 22px/1.2 var(--f-sans);
     --t-h4: 600 17px/1.3 var(--f-sans);
     --t-lead: 400 17px/1.5 var(--f-sans);
