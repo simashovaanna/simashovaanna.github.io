@@ -95,11 +95,10 @@
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); cb(); } }, { threshold });
     io.observe(el);
   };
-  const loopInView = (el, run) => { // run while visible, pause when not
-    let visible = false, running = false;
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !running) go(); }, { threshold: 0.3 });
-    const go = async () => { running = true; while (visible) { await run(); } running = false; };
-    io.observe(el);
+  const playOnce = (el, run) => { // plays once when it comes into view, then rests on the last frame; hovering plays it again
+    let busy = false;
+    const go = async () => { if (busy) return; busy = true; await run(); busy = false; };
+    inView(el, () => { go(); if (fine) el.addEventListener('mouseenter', go); }, 0.4);
   };
 
   /* 1. Hero: words start scattered and blurred, then snap into place */
@@ -176,7 +175,7 @@
         if (portrait) { const r = rel(portrait); await place(r.x + r.w * .3, r.y + r.h * .25, 1200); show(r); await sleep(1400); sel.classList.remove('is-on'); }
         await place(x - 60, y + 120, 800);
         cur.classList.remove('is-on');
-        await sleep(3500);
+        break; // one tour is enough
       }
     })();
   }
@@ -238,7 +237,7 @@
       await sleep(2200);
     };
     if (reduce) { demo.classList.add('is-play'); f2.classList.add('is-simple'); state.textContent = T.after; }
-    else loopInView(flow, run);
+    else playOnce(flow, run);
   }
 
   /* 3b. Design system demo: one component, three brands */
@@ -247,7 +246,7 @@
     const name = ds.querySelector('[data-brand-name]');
     const brands = [['a', T.brand + ' A'], ['b', T.brand + ' B'], ['c', T.brand + ' C']];
     let i = 0;
-    loopInView(ds, async () => { await sleep(2200); i = (i + 1) % 3; ds.classList.add('is-swap'); await sleep(150); ds.dataset.brand = brands[i][0]; name.textContent = brands[i][1]; ds.classList.remove('is-swap'); });
+    playOnce(ds, async () => { for (let k = 0; k < 3; k++) { await sleep(k ? 2000 : 900); i = (i + 1) % 3; ds.classList.add('is-swap'); await sleep(150); ds.dataset.brand = brands[i][0]; name.textContent = brands[i][1]; ds.classList.remove('is-swap'); } });
   }
 
   /* 3c. Advent calendar: days flip open one by one; ★ gives confetti */
@@ -261,7 +260,7 @@
       for (let k = 0; k < days.length; k++) { days[k].classList.add('is-open'); set(k + 1); await sleep(550); }
       await sleep(3500);
     };
-    if (reduce) { days.forEach((d) => d.classList.add('is-open')); set(4); } else loopInView(cal, run);
+    if (reduce) { days.forEach((d) => d.classList.add('is-open')); set(4); } else playOnce(cal, run);
     const star = cal.querySelector('.cal2__star');
     star && star.addEventListener('click', (e) => { set(5); confetti(e.clientX, e.clientY); });
   }
@@ -276,7 +275,7 @@
       qa.classList.remove('s1'); qa.classList.add('s2'); mode.textContent = T.build; st.textContent = T.qa; await sleep(1800);
       qa.classList.remove('s2'); qa.classList.add('s3'); st.textContent = T.ok; await sleep(2600);
     };
-    if (reduce) { qa.classList.add('s3'); st.textContent = T.ok; } else loopInView(qa, run);
+    if (reduce) { qa.classList.add('s3'); st.textContent = T.ok; } else playOnce(qa, run);
   }
 
   /* 7. Soft skill icons: play in turn while the cards are on screen, and on hover */
