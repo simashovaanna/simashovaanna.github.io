@@ -1305,3 +1305,12 @@ button.btn { background-color: transparent; cursor: pointer; }
   .ufx > .fd__lab { margin-bottom: 14px; }
   .ufx__row--key { margin-top: 0; padding-top: 14px; }
 }
+/* 0cm IA stages: compact on mobile — number beside title + text */
+@media (max-width: 767px) {
+  .fx.ia-stage.stk { display: grid !important; grid-template-columns: 26px minmax(0, 1fr); column-gap: 10px; row-gap: 2px !important; align-items: start; padding: 14px 16px !important; }
+  .fx.ia-stage.stk > :first-child { grid-row: 1 / span 2; margin: 2px 0 0 !important; }
+  .fx.ia-stage.stk > :nth-child(n+2) { grid-column: 2; margin: 0 !important; }
+  .fx.ia-stage.stk > :nth-child(2) { font-size: 15px; }
+  .fx.ia-stage.stk > :nth-child(3) { font-size: 13px; line-height: 1.4; }
+  .stack-m:has(> .ia-stage) { gap: 8px !important; }
+}
