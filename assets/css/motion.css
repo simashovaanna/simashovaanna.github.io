@@ -18,8 +18,7 @@
 @keyframes enter { from { opacity: 0; transform: translateY(18px); } }
 @keyframes unmask { from { opacity: 0; clip-path: inset(8% 8% 8% 8% round 12px); } }
 @keyframes corner { from { opacity: 0; transform: translate(var(--cx), var(--cy)); } }
-.word { transition-duration: .75s; }
-.hero__text .tag, .hero__text > .label { animation: enter .6s var(--ease-out) both; }
+.hero__who { animation: enter .6s var(--ease-out) both; }
 .hero__text .lead { animation: enter .7s var(--ease-out) .45s both; }
 .hero__text .btn-row { animation: enter .6s var(--ease-out) .54s both; }
 .portrait__img { animation: unmask .9s var(--ease-out) .2s both; }

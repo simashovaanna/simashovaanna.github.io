@@ -51,7 +51,7 @@
       cur.classList.remove('is-on'); next.loading = 'eager'; next.classList.add('is-on');
       const [type, year] = row.querySelectorAll('.work-row__meta .label');
       sheet.querySelector('[data-sheet-type]').textContent = type.textContent; sheet.querySelector('[data-sheet-year]').textContent = year.textContent;
-      sheet.setAttribute('href', row.getAttribute('href'));
+      sheet.querySelector('[data-sheet-name]').textContent = row.querySelector('.work-row__name').textContent; sheet.setAttribute('href', row.getAttribute('href'));
       rows.forEach((r) => r.classList.toggle('is-current', r === row));
     };
     rows[0].classList.add('is-current');
@@ -131,8 +131,8 @@
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (bp) bp.classList.remove('is-pre');
       words.forEach((w, i) => {
-        const late = w.closest('.accent') ? 160 : 0;
-        w.style.transitionDelay = (80 + i * 45 + late) + 'ms';
+        const late = w.closest('.accent') ? 500 : 0;
+        w.style.transitionDelay = (300 + i * 70 + late) + 'ms';
       });
       h1.classList.remove('is-scrambled');
     }));
@@ -163,7 +163,7 @@
     let userHere = false;
         const show = (r) => { sel.style.left = r.x - 4 + 'px'; sel.style.top = r.y - 2 + 'px'; sel.style.width = r.w + 8 + 'px'; sel.style.height = r.h + 4 + 'px'; sel.querySelector('span').textContent = Math.round(r.w) + ' × ' + Math.round(r.h); sel.classList.add('is-on'); };
     (async () => {
-      await document.fonts.ready; await sleep(1400); // measure the headline only when it has landed
+      await document.fonts.ready; await sleep(2500); // measure the headline only when it has landed
       let first = true;
       while (true) {
         if (document.hidden || userHere || window.scrollY > 600) { await sleep(1000); continue; }
