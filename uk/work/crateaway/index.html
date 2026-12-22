@@ -3,6 +3,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>CrateAway: кейс сайту для запуску продукту · Анна Сімашова</title>
 <meta content="Сайт для запуску розумної клітки для домашніх тварин: представляє новий продукт, пояснює технології, приймає передзамовлення та записи в список очікування." name="description"/>
@@ -22,9 +23,9 @@
   <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link rel="preload" href="/assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
 <link href="/assets/css/tokens.css" rel="stylesheet"/>
 <link href="/assets/css/styles.css?v=1797949764" rel="stylesheet"/>
 <link href="/assets/css/motion.css?v=1797949764" rel="stylesheet"/>
@@ -86,7 +87,7 @@
 <li><a href="/uk/#about">Про мене</a></li>
 <li><a href="/uk/#contact">Контакти</a></li>
           <li class="nav__extra"><a href="/cv/Anna-Simashova-CV.pdf" download>Завантажити CV</a></li>
-          <li class="nav__extra"><a href="https://t.me/simashova" target="_blank" rel="noopener">Написати в Telegram</a></li>
+          <li class="nav__extra"><a href="https://t.me/simashova" target="_blank" rel="noopener noreferrer">Написати в Telegram</a></li>
 </ul>
 </nav>
 <div class="site-header__actions">
@@ -148,13 +149,13 @@
 <div class="container contact__inner">
 <h2 class="contact__title contact__title--sm" id="contact-title">Маєте продукт, якому потрібна дизайнерка? Поговорімо.</h2>
 <div class="btn-row btn-row--center">
-<a class="btn btn--accent" data-plane="" href="https://t.me/simashova" rel="noopener" target="_blank">Написати в Telegram</a>
+<a class="btn btn--accent" data-plane="" href="https://t.me/simashova" rel="noopener noreferrer" target="_blank">Написати в Telegram</a>
 <a class="btn btn--inverse" download="" href="/cv/Anna-Simashova-CV.pdf">Завантажити CV</a>
 </div>
 <p class="contact__links label label--on-dark">
 <a href="mailto:simashova.anna@gmail.com">Email</a><span aria-hidden="true">·</span>
-<a href="https://www.linkedin.com/in/anna-simashova/" rel="noopener" target="_blank">LinkedIn</a><span aria-hidden="true">·</span>
-<a href="https://www.behance.net/simashova" rel="noopener" target="_blank">Behance</a>
+<a href="https://www.linkedin.com/in/anna-simashova/" rel="noopener noreferrer" target="_blank">LinkedIn</a><span aria-hidden="true">·</span>
+<a href="https://www.behance.net/simashova" rel="noopener noreferrer" target="_blank">Behance</a>
 </p>
 </div>
 </section>

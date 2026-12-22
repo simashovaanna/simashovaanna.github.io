@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>iGaming UX Case Study: Bonuses and Seasonal Games · Anna Simashova</title>
   <meta name="description" content="Four features I designed in iGaming. The brands are under NDA, so the screens are redrawn as wireframes you can click.">
@@ -21,9 +22,8 @@
   <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/styles.css?v=1797949764">
   <link rel="stylesheet" href="/assets/css/motion.css?v=1797949764">
@@ -88,7 +88,7 @@
           <li><a href="/#about">About</a></li>
           <li><a href="/#contact">Contact</a></li>
           <li class="nav__extra"><a href="/cv/Anna-Simashova-CV.pdf" download>Download CV</a></li>
-          <li class="nav__extra"><a href="https://t.me/simashova" target="_blank" rel="noopener">Message on Telegram</a></li>
+          <li class="nav__extra"><a href="https://t.me/simashova" target="_blank" rel="noopener noreferrer">Message on Telegram</a></li>
         </ul>
       </nav>
       <div class="site-header__actions">
@@ -139,13 +139,13 @@
       <div class="container contact__inner">
         <h2 class="contact__title contact__title--sm" id="contact-title">Want to know more? I can walk you through the thinking on a call.</h2>
         <div class="btn-row btn-row--center">
-          <a class="btn btn--accent" href="https://t.me/simashova" target="_blank" rel="noopener" data-plane>Message on Telegram</a>
+          <a class="btn btn--accent" href="https://t.me/simashova" target="_blank" rel="noopener noreferrer" data-plane>Message on Telegram</a>
           <a class="btn btn--inverse" href="/cv/Anna-Simashova-CV.pdf" download>Download CV</a>
         </div>
         <p class="contact__links label label--on-dark">
           <a href="mailto:simashova.anna@gmail.com">Email</a><span aria-hidden="true">·</span>
-          <a href="https://www.linkedin.com/in/anna-simashova/" target="_blank" rel="noopener">LinkedIn</a><span aria-hidden="true">·</span>
-          <a href="https://www.behance.net/simashova" target="_blank" rel="noopener">Behance</a>
+          <a href="https://www.linkedin.com/in/anna-simashova/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span aria-hidden="true">·</span>
+          <a href="https://www.behance.net/simashova" target="_blank" rel="noopener noreferrer">Behance</a>
         </p>
       </div>
     </section>
