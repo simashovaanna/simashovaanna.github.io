@@ -27,42 +27,18 @@
     items.forEach((el) => io.observe(el));
   }
 
-  // Experience accordion
+  // Experience accordion (height is animated in motion.css, closed content is inert)
+  document.querySelectorAll('.job__body').forEach((b) => { b.inert = b.hidden; b.hidden = false; });
   document.querySelectorAll('.job__head').forEach((btn) => {
     btn.addEventListener('click', () => {
       const job = btn.closest('.job');
       const open = btn.getAttribute('aria-expanded') !== 'true';
       btn.setAttribute('aria-expanded', String(open));
       job.classList.toggle('is-open', open);
-      job.querySelector('.job__body').hidden = !open;
+      job.querySelector('.job__body').inert = !open;
       btn.querySelector('use').setAttribute('href', open ? '#i-minus' : '#i-plus');
     });
   });
-
-  // Work: each project preview floats beside its title, in its own spot, and drifts a little with the cursor
-  const list = document.querySelector('[data-work-list]');
-  if (list && fine && !reduce) {
-    const spots = [{ x: .36, r: -3 }, { x: .43, r: 2.5 }, { x: .37, r: -2 }, { x: .45, r: 3 }, { x: .39, r: -2.5 }];
-    const rows = [...list.querySelectorAll('.work-row')];
-    rows.forEach((row, i) => {
-      const f = document.createElement('div'); f.className = 'work-float'; f.setAttribute('aria-hidden', 'true');
-      const img = document.createElement('img'); img.src = row.dataset.cover; img.alt = ''; img.loading = 'lazy'; f.appendChild(img);
-      list.appendChild(f);
-      const s = spots[i % spots.length]; f.style.setProperty('--fr', s.r + 'deg');
-      const place = () => {
-        const lr = list.getBoundingClientRect(), rr = row.getBoundingClientRect();
-        f.style.left = (lr.width * s.x) + 'px';
-        f.style.top = (rr.top - lr.top + rr.height / 2 - f.offsetHeight / 2) + 'px';
-      };
-      row.addEventListener('mouseenter', () => { place(); f.classList.add('is-on'); });
-      row.addEventListener('mouseleave', () => { f.classList.remove('is-on'); f.style.setProperty('--px', '0px'); f.style.setProperty('--py', '0px'); });
-      row.addEventListener('mousemove', (e) => {
-        const rr = row.getBoundingClientRect();
-        f.style.setProperty('--px', ((e.clientX - rr.left) / rr.width - .5) * 40 + 'px');
-        f.style.setProperty('--py', ((e.clientY - rr.top) / rr.height - .5) * 16 + 'px');
-      });
-    });
-  }
 
   // Living portrait: slight tilt toward the cursor
   const portrait = document.querySelector('[data-portrait]');
@@ -137,8 +113,8 @@
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (bp) bp.classList.remove('is-pre');
       words.forEach((w, i) => {
-        const late = w.closest('.accent') ? 500 : 0;
-        w.style.transitionDelay = (300 + i * 70 + late) + 'ms';
+        const late = w.closest('.accent') ? 160 : 0;
+        w.style.transitionDelay = (80 + i * 45 + late) + 'ms';
       });
       h1.classList.remove('is-scrambled');
     }));
@@ -160,7 +136,9 @@
       };
       requestAnimationFrame(step);
     });
-    const rel = (el) => { const a = el.getBoundingClientRect(), b = heroInner.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+    /* the selection frame hugs the accent words, or the whole headline when they wrap onto two lines */
+    const box = (el) => { if (!el.matches('.accent')) return el.getBoundingClientRect(); const h = el.closest('.display'), one = parseFloat(getComputedStyle(h).lineHeight), a = el.getBoundingClientRect(); if (a.height < one * 1.5) return a; const g = document.createRange(); g.selectNodeContents(h); return g.getBoundingClientRect(); };
+    const rel = (el) => { const a = box(el), b = heroInner.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
     const accent = heroInner.querySelector('.display .accent');
     const cta = heroInner.querySelector('.btn--primary');
     const portrait = heroInner.querySelector('.portrait');
@@ -288,12 +266,7 @@
   if (softCards.length && !reduce) {
     const play = (card) => { card.classList.remove('is-play'); void card.offsetWidth; card.classList.add('is-play'); };
     softCards.forEach((c) => fine && c.addEventListener('mouseenter', () => play(c)));
-    loopInView(softCards[0].parentElement, async () => {
-      for (const c of softCards) { play(c); await sleep(900); }
-      await sleep(2600);
-      softCards.forEach((c) => c.classList.remove('is-play'));
-      await sleep(600);
-    });
+    inView(softCards[0].parentElement, async () => { await sleep(500); for (const c of softCards) { play(c); await sleep(450); } }, 0.4);
   }
 
   /* 5. Polaroids: drop onto the table one by one and develop; hovered photo lifts, neighbours make room */

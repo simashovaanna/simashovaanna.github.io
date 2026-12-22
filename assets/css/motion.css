@@ -1,0 +1,113 @@
+/* Motion. One rule: things enter once, softly, and stop. Transform, opacity, clip-path only. */
+:root {
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+}
+@property --v { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+
+/* ---- 1. Blocks float in on scroll (classes are added by motion.js, so without JS all is visible) ---- */
+.rv { opacity: 0; transition: opacity .7s var(--ease-out) var(--d, 0ms), transform .8s var(--ease-out) var(--d, 0ms), clip-path .9s var(--ease-out) var(--d, 0ms), filter .6s var(--ease-out) var(--d, 0ms); will-change: transform, opacity; }
+.rv--rise { transform: translateY(28px); }
+.rv--soft { transform: translateY(14px); }
+.rv--head { transform: translateY(32px); filter: blur(6px); }
+.rv--mask { transform: translateY(36px); clip-path: inset(10% 5% 0 5% round 28px); }
+.rv.rv-in { opacity: 1; transform: none; filter: none; clip-path: inset(0 0 0 0 round 16px); }
+.rv--rise.rv-in, .rv--soft.rv-in, .rv--head.rv-in, .rv--fade.rv-in { clip-path: none; }
+
+/* ---- 2. First screen ---- */
+@keyframes enter { from { opacity: 0; transform: translateY(18px); } }
+@keyframes unmask { from { opacity: 0; clip-path: inset(8% 8% 8% 8% round 12px); } }
+@keyframes corner { from { opacity: 0; transform: translate(var(--cx), var(--cy)); } }
+.word { transition-duration: .75s; }
+.hero__text .lead { animation: enter .7s var(--ease-out) .45s both; }
+.hero__text .btn-row { animation: enter .6s var(--ease-out) .54s both; }
+.hero__open { animation: enter .5s var(--ease-out) .6s both; }
+.portrait__img { animation: unmask .9s var(--ease-out) .2s both; }
+.portrait .corner { animation: corner .6s var(--ease-out) .75s both; }
+.corner--tl { --cx: 18px; --cy: 18px; } .corner--tr { --cx: -18px; --cy: 18px; } .corner--bl { --cx: 18px; --cy: -18px; } .corner--br { --cx: -18px; --cy: -18px; }
+.case-title { animation: enter .7s var(--ease-out) both; }
+.case-sub { animation: enter .6s var(--ease-out) .07s both; }
+.case-tags, .case-meta { animation: enter .55s var(--ease-out) .12s both; }
+
+/* ---- 3. The project screen travels from the home page into the case and back ---- */
+@view-transition { navigation: auto; }
+.case-hero .case-stage { view-transition-name: project; }
+.site-header { view-transition-name: header; }
+::view-transition-group(project) { animation-duration: .5s; animation-timing-function: var(--ease-in-out); }
+::view-transition-old(project), ::view-transition-new(project) { height: 100%; object-fit: cover; overflow: clip; border-radius: 18px; animation-duration: .5s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+
+/* ---- 4. Depth: the screen drifts slower than its colour field ---- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes drift { from { translate: 0 22px; } to { translate: 0 -22px; } }
+    .work-card__stage img, .case-next .case-stage img { animation: drift linear both; animation-timeline: view(); }
+  }
+}
+
+/* ---- 5. Diagrams explain themselves in reading order ---- */
+.scene .dg-cj__cv svg { clip-path: inset(0 100% 0 0); }
+.scene .dg-cj__cv li { opacity: 0; transform: translateY(6px); }
+.scene.is-on .dg-cj__cv svg { clip-path: inset(0); transition: clip-path 1.3s var(--ease-in-out) .1s; }
+.scene.is-on .dg-cj__cv li { opacity: 1; transform: none; transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); transition-delay: calc(.25s + var(--t, 0) * 1s); }
+.scene [data-step] { opacity: 0; transform: translateX(-8px); }
+.scene.is-on [data-step] { opacity: 1; transform: none; transition: opacity .4s var(--ease-out) var(--d), transform .45s var(--ease-out) var(--d); }
+.scene [data-sw] { clip-path: inset(100% 0 0 0 round 10px); }
+.scene.is-on [data-sw] { clip-path: inset(0 0 0 0 round 10px); transition: clip-path .55s var(--ease-out) var(--d); }
+.dg-bars i { transition: --v .9s var(--ease-out) .25s; }
+.scene:not(.is-on) .dg-bars i { --v: 0% !important; }
+
+/* ---- 6. Closing line ---- */
+.wm { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .04em .16em; margin: -.06em -.04em -.16em; }
+.wm > span { display: inline-block; transform: translateY(115%); }
+.is-said .wm > span { transform: none; transition: transform .8s var(--ease-out) calc(var(--i) * 80ms); }
+
+/* ---- 7. Controls answer the hand ---- */
+.btn, .to-top, .burger, .cal2__star { transition-property: background, color, border-color, transform; transition-duration: .2s, .2s, .2s, .16s; transition-timing-function: ease, ease, ease, var(--ease-out); }
+.btn:active, .cal2__star:active { transform: scale(.97); }
+.work-card__stage { transition: transform .25s var(--ease-out); }
+.work-card:active .work-card__stage { transform: scale(.99); }
+.nav__list a::after { right: 0; transform: scaleX(0); transform-origin: right; transition: transform .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .nav__list a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .link .icon { transition: transform .2s var(--ease-out); }
+  .link:hover .icon { transform: translateX(4px); }
+  .case-back:hover .icon { transform: translateX(-4px); }
+}
+.cal2__star { animation-iteration-count: 3; }
+
+/* Experience opens in place */
+.js .job__body { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; visibility: hidden; transition: grid-template-rows .26s var(--ease-out), opacity .2s var(--ease-out), visibility 0s .26s; }
+.js .job.is-open .job__body { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows .3s var(--ease-out), opacity .3s var(--ease-out) .04s, visibility 0s; }
+.js .job__body > * { min-height: 0; overflow: hidden; }
+.js .job.is-open .job__body > * { padding-top: 8px; }
+.job__icon { transition: transform .26s var(--ease-out); }
+.job.is-open .job__icon { transform: rotate(180deg); }
+
+/* Mobile dropdowns, where the browser can animate to auto height */
+@supports (interpolate-size: allow-keywords) {
+  .ui-more { interpolate-size: allow-keywords; }
+  .ui-more::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size .26s var(--ease-out), opacity .2s var(--ease-out), content-visibility .26s allow-discrete; }
+  .ui-more[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+/* Tabs: one dark pill slides, text changes colour inside it */
+.case-tabs__list { position: relative; }
+.case-tabs__list.has-pill button[aria-selected="true"] { background: none; color: var(--c-text-2); }
+.case-tabs__pill { position: absolute; inset: 4px; display: flex; gap: 4px; border-radius: 999px; background: var(--c-ink); pointer-events: none; transition: clip-path .26s var(--ease-in-out); }
+.case-tabs__pill span { flex: 1; display: grid; place-items: center; font: 500 15px/1.2 var(--f-sans); color: #fff; text-align: center; }
+
+/* Image viewer */
+.lightbox { opacity: 0; transform: scale(.97); transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), overlay .2s allow-discrete, display .2s allow-discrete; }
+.lightbox[open] { opacity: 1; transform: none; }
+.lightbox::backdrop { opacity: 0; transition: opacity .2s var(--ease-out), overlay .2s allow-discrete, display .2s allow-discrete; }
+.lightbox[open]::backdrop { opacity: 1; }
+@starting-style { .lightbox[open] { opacity: 0; transform: scale(.97); } .lightbox[open]::backdrop { opacity: 0; } }
+
+/* Reduced motion: things still fade, nothing travels */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .rv { transform: none !important; clip-path: none !important; filter: none !important; transition: opacity .3s ease !important; }
+  .js .job__body { transition: none !important; }
+}
+@media print { .rv { opacity: 1 !important; transform: none !important; clip-path: none !important; } }
