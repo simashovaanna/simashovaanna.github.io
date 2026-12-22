@@ -90,7 +90,7 @@
 /* ================= Motion layer ================= */
 (() => {
   const UK = document.documentElement.lang === 'uk';
-  const T = UK ? { before: 'До · 6 кроків', friction: 'Знайдено тертя', after: 'Після · 3 кроки', brand: 'Бренд', day: 'День', design: 'Дизайн', build: 'Білд', specs: 'Специфікації', qa: 'QA-перевірка', ok: 'Відповідає дизайну', woof: 'Гав!' }
+  const T = UK ? { before: 'До · 6 кроків', friction: 'Знайдено перешкоди', after: 'Після · 3 кроки', brand: 'Бренд', day: 'День', design: 'Дизайн', build: 'Збірка', specs: 'Специфікації', qa: 'QA-перевірка', ok: 'Відповідає дизайну', woof: 'Гав!' }
                  : { before: 'Before · 6 steps', friction: 'Friction found', after: 'After · 3 steps', brand: 'Brand', day: 'Day', design: 'Design', build: 'Build', specs: 'Specs', qa: 'QA review', ok: 'Matches design', woof: 'Woof!' };
   document.documentElement.classList.add('js');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
