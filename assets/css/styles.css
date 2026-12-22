@@ -1664,7 +1664,7 @@ html[lang="uk"] .sm__head { font-size: 14px; hyphens: manual; }
 }
 
 /* ===== Review fixes ===== */
-@media (max-width: 1100px) { .case-next__card { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } .case-next__img { order: -1; } }
+@media (max-width: 1200px) { .case-next__card { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } .case-next__img { order: -1; } }
 @media (min-width: 768px) and (max-width: 900px) { .path__role { max-width: 9ch; } }
 .nav__extra { display: none; }
 @media (max-width: 900px) { .nav__extra { display: block; } .nav__extra a { color: var(--c-accent); } .nav__list li:not(.nav__extra) + .nav__extra { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--c-border); } }
