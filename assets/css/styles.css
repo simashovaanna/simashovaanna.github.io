@@ -1541,7 +1541,8 @@ html[lang="uk"] .sm__head { font-size: 14px; hyphens: manual; }
 .sheet__cap { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 8px 20px 0; }
 .sheet__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 0 100% 0); }
 .sheet__img img.was-on { z-index: 1; clip-path: inset(0); }
-.sheet__img img.is-on { z-index: 2; clip-path: inset(0); transition: clip-path .5s cubic-bezier(.23, 1, .32, 1); }
+.sheet__img img.is-on { z-index: 2; clip-path: inset(0); transition: clip-path .8s cubic-bezier(.26, .6, .12, 1); animation: settle 1.1s cubic-bezier(.26, .6, .12, 1); }
+@keyframes settle { from { transform: scale(1.06); } }
 
 @media (max-width: 1240px) { .work-board { grid-template-columns: minmax(0, 1fr) minmax(0, 52%); gap: 40px; } .work-board .work-row__name { font-size: 40px; } }
 @media (max-width: 1000px) {
@@ -1631,3 +1632,5 @@ html[lang="uk"] .sm__head { font-size: 14px; hyphens: manual; }
 .hero__text .lead { text-wrap: pretty; }
 .hero__text .btn-row { margin-top: 8px; }
 @media (max-width: 767px) { .hero .tag, .hero__role { font-size: 12px; } .hero__role { letter-spacing: .05em; margin-top: -6px; } .hero__text .btn-row { margin-top: 4px; } }
+
+@media (prefers-reduced-motion: reduce) { .sheet__img img.is-on { animation: none; } }

@@ -23,24 +23,48 @@
   $$('.nda-strip, .work-row, .sheet, .job, .skill-card, .tools, .certs, .soft-card, .case-next__img').forEach((e) => add(e, 'rise'));
   $$('.about__text, .sub-title, .case-next__text, .case-end-nav, .contact .kicker, .contact__sub, .contact .btn-row, .contact__links').forEach((e) => add(e, 'soft'));
 
+  /* headings: each word starts a little off its place and out of focus */
+  const words = (h) => {
+    if (!h || h.children.length) return;
+    const list = h.textContent.trim().split(/[ \n]+/), n = list.length; h.dataset.plain = '1'; h.textContent = '';
+    list.forEach((w, i) => {
+      const s = document.createElement('span'); s.className = 'hw'; s.textContent = w;
+      s.style.cssText = `--dx:${rnd(-22, 22).toFixed(1)}px;--dy:${rnd(8, 30).toFixed(1)}px;--dr:${rnd(-5, 5).toFixed(1)}deg;--wd:${Math.round(60 + 420 * (1 - Math.pow(.84, i)))}ms`;
+      h.append(s, i < n - 1 ? ' ' : '');
+    });
+  };
+
   /* Anything already on screen (or above it, after a reload mid-page) stays put */
   const fold = innerHeight * .92;
   const todo = picked.map(([el, k]) => [el, k, el.getBoundingClientRect().top]).filter((x) => x[2] > fold);
-  todo.forEach(([el, k]) => el.classList.add('rv', 'rv--' + k));
+  const W = innerWidth, wide = W > 767, rnd = (a, b) => a + Math.random() * (b - a);
+  todo.forEach(([el, k]) => {
+    if (k === 'rise' && wide && !reduce) {
+      const r = el.getBoundingClientRect(), side = (r.left + r.width / 2 - W / 2) / (W / 2);
+      if (r.width < W * .55) { el.style.setProperty('--x', Math.round(side * 48) + 'px'); el.style.setProperty('--r', (side * 1.6).toFixed(2) + 'deg'); }
+    }
+    el.classList.add('rv', 'rv--' + k);
+    if (k === 'head' && !reduce) words(el.matches('h2') ? el : el.querySelector('h2'));
+  });
 
-  /* A wave, not a queue: gaps shrink, and the last item never waits more than ~0.3 s */
-  const wave = (i) => Math.round(300 * (1 - Math.pow(.78, i)));
-  const io = new IntersectionObserver((es) => {
-    es.filter((e) => e.isIntersecting)
+  /* A wave, not a queue: gaps shrink, and the last item never waits more than ~0.5 s */
+  const wave = (i) => Math.round(480 * (1 - Math.pow(.8, i)));
+  const show = (es) => es.length && es
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
       .forEach((e, i) => {
-        const el = e.target, d = reduce ? 0 : wave(i);
+        const el = e.target; if (el.classList.contains('rv-in') || !el.classList.contains('rv')) return;
+        const d = reduce ? 0 : wave(i);
         io.unobserve(el);
         el.style.setProperty('--d', d + 'ms');
         el.classList.add('rv-in');
-        setTimeout(() => { el.classList.remove('rv', 'rv-in', 'rv--rise', 'rv--soft', 'rv--head', 'rv--mask', 'rv--fade'); el.style.removeProperty('--d'); }, d + 1000);
+        setTimeout(() => { el.classList.remove('rv', 'rv-in', 'rv--rise', 'rv--soft', 'rv--head', 'rv--mask', 'rv--fade'); ['--d', '--x', '--r'].forEach((v) => el.style.removeProperty(v)); (el.matches('[data-plain]') ? [el] : $$('[data-plain]', el)).forEach((h) => { h.textContent = h.textContent; delete h.dataset.plain; }); }, d + 1800);
       });
-  }, { rootMargin: '0px 0px -7% 0px' });
+  const io = new IntersectionObserver((es) => show(es.filter((e) => e.isIntersecting)), { rootMargin: '0px 0px -9% 0px' });
+  /* the very bottom of the page: nothing may stay hidden below the trigger line */
+  addEventListener('scroll', () => {
+    if (scrollY + innerHeight < document.documentElement.scrollHeight - 8) return;
+    show($$('.rv:not(.rv-in)').map((target) => ({ target, boundingClientRect: target.getBoundingClientRect() })).filter((e) => e.boundingClientRect.top < innerHeight));
+  }, { passive: true });
   requestAnimationFrame(() => requestAnimationFrame(() => todo.forEach(([el]) => io.observe(el))));
 
   /* ---------- tabs: sliding pill ---------- */
