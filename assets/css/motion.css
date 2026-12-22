@@ -7,26 +7,26 @@
 @property --v { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
 
 /* ---- 1. Blocks float in on scroll (classes are added by motion.js, so without JS all is visible) ---- */
-.rv { opacity: 0; transition: opacity 1s var(--ease-soft) var(--d, 0ms), transform 1.35s var(--ease-soft) var(--d, 0ms), clip-path 1.35s var(--ease-soft) var(--d, 0ms), filter 1s var(--ease-soft) var(--d, 0ms); will-change: transform, opacity; }
+.rv { opacity: 0; transition: opacity 1s var(--ease-soft) var(--d, 0ms), transform 1.35s var(--ease-soft) var(--d, 0ms), clip-path 1.35s var(--ease-soft) var(--d, 0ms); will-change: transform, opacity; }
 /* cards drift in from where they stand: left ones from the left, right ones from the right, slightly turned, and gather into the grid */
-.rv--rise { transform: translate(var(--x, 0px), 64px) rotate(var(--r, 0deg)) scale(.965); filter: blur(5px); }
-.rv--soft { transform: translateY(30px); filter: blur(3px); }
+.rv--rise { transform: translate(var(--x, 0px), 64px) rotate(var(--r, 0deg)) scale(.965); }
+.rv--soft { transform: translateY(30px); }
 .rv--mask { transform: translateY(56px) scale(.98); clip-path: inset(12% 6% 0 6% round 32px); }
 .rv--mask img { scale: 1.09; }
 .rv--mask.rv-in img { scale: 1; transition: scale 1.7s var(--ease-soft) var(--d, 0ms); }
-.rv.rv-in { opacity: 1; transform: none; filter: none; clip-path: inset(0 0 0 0 round 16px); }
+.rv.rv-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 16px); }
 .rv--rise.rv-in, .rv--soft.rv-in, .rv--head.rv-in, .rv--fade.rv-in { clip-path: none; }
-/* section headings gather out of a blur word by word, like the headline on the first screen */
-.hw { display: inline-block; opacity: 0; filter: blur(6px); transform: translate(var(--dx), var(--dy)) rotate(var(--dr)); }
-.rv-in .hw { opacity: 1; filter: none; transform: none; transition: opacity .9s var(--ease-soft) var(--wd), filter .9s var(--ease-soft) var(--wd), transform 1.15s var(--ease-soft) var(--wd); }
+/* section headings gather word by word, like the headline on the first screen */
+.hw { display: inline-block; opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--dr)); }
+.rv-in .hw { opacity: 1; transform: none; transition: opacity .9s var(--ease-soft) var(--wd), transform 1.15s var(--ease-soft) var(--wd); }
 /* the short blue line before a section label draws itself */
 .kicker::before { transform-origin: left; }
 .rv .kicker::before, .rv.kicker::before { transform: scaleX(0); }
 .rv.rv-in .kicker::before, .rv.kicker.rv-in::before { transform: none; transition: transform 1.1s var(--ease-soft) calc(var(--d, 0ms) + 150ms); }
-/* phones: shorter way, no blur on big blocks */
+/* phones: shorter way */
 @media (max-width: 767px) {
-  .rv--rise { transform: translateY(44px) scale(.975); filter: none; }
-  .rv--soft { transform: translateY(22px); filter: none; }
+  .rv--rise { transform: translateY(44px) scale(.975); }
+  .rv--soft { transform: translateY(22px); }
   .rv--mask { transform: translateY(40px); clip-path: inset(8% 4% 0 4% round 24px); }
 }
 
