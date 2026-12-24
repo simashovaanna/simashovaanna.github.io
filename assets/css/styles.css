@@ -1679,3 +1679,20 @@ html[lang="uk"] .sm__head { font-size: 14px; hyphens: manual; }
   .tx-link { display: inline-block; padding: 12px 0; margin: -6px 0; }
 }
 @media (min-width: 768px) { .fig-zoom--on { top: auto; bottom: 16px; right: 16px; opacity: 1; } .fig-zoom--on:hover, .case-fig__frame:hover .fig-zoom--on { background: var(--c-accent); border-color: var(--c-accent); color: #fff; } }
+
+/* Home: Experiments, one wide card per idea */
+.section--lab { padding-top: 0; }
+.lab-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; color: inherit; }
+.lab-card__img { display: block; overflow: hidden; border-radius: 16px; border: 1px solid var(--c-border); background: #fff; }
+.lab-card__img img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
+.lab-card__text { display: grid; gap: var(--s-4); justify-items: start; }
+.lab-card__name { font: 700 34px/1.18 var(--f-sans); letter-spacing: -0.01em; text-wrap: balance; transition: color .25s var(--ease); }
+.lab-card__sub { font: var(--t-body); color: var(--c-text-2); text-wrap: pretty; }
+.lab-card__go { margin-top: var(--s-2); }
+.lab-card:hover .lab-card__name { color: var(--c-accent); }
+@media (hover: hover) { .lab-card:hover .lab-card__img img { transform: scale(1.02); } }
+.lab-card:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 16px; }
+.case-next--end { padding: var(--s-7) 0; }
+@media (max-width: 1000px) { .lab-card { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+@media (max-width: 767px) { .lab-card__name { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { .lab-card__img img { transition: none; } }

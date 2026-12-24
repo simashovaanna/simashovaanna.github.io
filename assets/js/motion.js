@@ -20,7 +20,7 @@
   };
   $$('.case-sec').forEach((s) => [...s.children].forEach((c) => walk(c, 0)));
   $$('.section-head, .exp__intro, #about .kicker, #about-title').forEach((e) => add(e, 'head'));
-  $$('.nda-strip, .work-row, .sheet, .job, .skill-card, .tools, .certs, .soft-card, .case-next__img').forEach((e) => add(e, 'rise'));
+  $$('.nda-strip, .work-row, .sheet, .lab-card, .job, .skill-card, .tools, .certs, .soft-card, .case-next__img').forEach((e) => add(e, 'rise'));
   $$('.about__text, .sub-title, .case-next__text, .case-end-nav, .contact .kicker, .contact__sub, .contact .btn-row, .contact__links').forEach((e) => add(e, 'soft'));
 
   /* headings: each word starts a little off its place and out of focus */
