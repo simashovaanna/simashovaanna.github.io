@@ -1683,7 +1683,7 @@ html[lang="uk"] .sm__head { font-size: 14px; hyphens: manual; }
 /* Home: Experiments, one wide card per idea */
 .section--lab { padding-top: 0; }
 .lab-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; color: inherit; }
-.lab-card__img { display: block; overflow: hidden; border-radius: 16px; border: 1px solid var(--c-border); background: #fff; }
+.lab-card__img { display: block; overflow: hidden; border-radius: 16px; }
 .lab-card__img img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
 .lab-card__text { display: grid; gap: var(--s-4); justify-items: start; }
 .lab-card__name { font: 700 34px/1.18 var(--f-sans); letter-spacing: -0.01em; text-wrap: balance; transition: color .25s var(--ease); }

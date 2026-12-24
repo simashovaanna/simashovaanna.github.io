@@ -50,4 +50,3 @@
 .ec { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .ec .ig-card { padding: 24px; } .ec .tgs { display: flex; flex-wrap: wrap; gap: 8px; min-height: 28px; align-items: center; }
 .ec .tgs span.n { font: 500 15px/1.3 var(--f-sans); max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 767px) { .lv > li { grid-template-columns: minmax(0, 1fr); } .dq, .ec { grid-template-columns: minmax(0, 1fr); } .hx-stage { padding: 20px 16px 24px; } .dq li { padding: 22px; } }
-.hx-cover img { border: 1px solid var(--c-border); }
